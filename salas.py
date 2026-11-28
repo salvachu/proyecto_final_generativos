@@ -135,11 +135,18 @@ class GeneradorNeuronal:
         directorio = Path(directorio or RAIZ / "resultados")
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 1
-        self.red = ort.InferenceSession(
-            str(directorio / "mundo_salas.onnx"),
-            opts,
-            providers=["CPUExecutionProvider"],
-        )
+
+        def sesion(nombre):
+            return ort.InferenceSession(
+                str(directorio / nombre), opts, providers=["CPUExecutionProvider"]
+            )
+
+        self.codificador = None
+        if (directorio / "contexto_sala.onnx").is_file():
+            self.codificador = sesion("contexto_sala.onnx")
+            self.red = sesion("columnas_sala.onnx")
+        else:
+            self.red = sesion("mundo_salas.onnx")
         self.entrada = np.array(
             Image.open(directorio / "contexto_entrada.png").convert("RGB")
         )
@@ -176,6 +183,13 @@ class GeneradorNeuronal:
             direccion=np.array([direccion], np.int64),
             prefijo=prefijo,
         )
+        if self.codificador is not None:
+            visual = {
+                nombre: feed.pop(nombre) for nombre in ("anterior", "actual", "botones")
+            }
+            feed[self.codificador.get_outputs()[0].name] = self.codificador.run(
+                None, visual
+            )[0]
         azar = np.random.default_rng(np.random.SeedSequence([seed, sala, intento]))
         for col in range(10):
             logits = self.red.run(None, feed)[0][0, col].astype(float)

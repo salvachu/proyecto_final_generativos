@@ -9,7 +9,18 @@ import numpy as np
 from PIL import Image
 
 from niveles import MOTOR, RECURSO, ModeloColumnas, MotorTemporal, certificar
-from salas import ABAJO, ARRIBA, DERECHA, INICIAL, IZQUIERDA, MISMA, VACIO, reducir, rol, tokens
+from salas import (
+    ABAJO,
+    ARRIBA,
+    DERECHA,
+    INICIAL,
+    IZQUIERDA,
+    MISMA,
+    VACIO,
+    reducir,
+    rol,
+    tokens,
+)
 
 
 def muestra(prev, actual, botones, mapa, origen, destino, tipo, dir_, grupo):
@@ -108,14 +119,38 @@ def originales():
     return muestras
 
 
+def separar_inferencia(directorio):
+    """Exporta la parte visual común a todas las columnas y el decodificador."""
+    import onnx
+
+    completo = directorio / "mundo_salas.onnx"
+    grafo = onnx.load(completo).graph
+    # La primera normalización de la cabeza consume el contexto visual de MundoEspacial.
+    (normalizacion,) = [n for n in grafo.node if n.op_type == "LayerNormalization"]
+    contexto = normalizacion.input[0]
+    onnx.utils.extract_model(str(completo), str(directorio / "contexto_sala.onnx"),
+                             ["anterior", "actual", "botones"], [contexto])
+    onnx.utils.extract_model(str(completo), str(directorio / "columnas_sala.onnx"),
+                             [contexto, "vecina", "rol", "direccion", "prefijo"], ["logits"])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mundos", type=int, default=96)
-    p.add_argument("--pasos", type=int, default=1800)
+    p.add_argument("--extra-entrenamiento", type=int, default=32)
+    p.add_argument("--pasos", type=int, default=2400)
     p.add_argument("--salida", type=Path, default=Path("resultados"))
     args = p.parse_args()
+    if args.mundos < 1 or args.extra_entrenamiento < 0 or args.pasos < 1:
+        p.error("Usa al menos un mundo y un paso de ajuste, y cero o más mundos adicionales.")
     args.salida.mkdir(exist_ok=True, parents=True)
     semillas = list(range(31000, 31000 + args.mundos))
+    # Conservar el mismo conjunto de validación de V1 al ampliar los datos.
+    siguiente = semillas[-1] + 1
+    while len(semillas) < args.mundos + args.extra_entrenamiento:
+        if siguiente % 8:
+            semillas.append(siguiente)
+        siguiente += 1
     with ProcessPoolExecutor(4) as pool:
         tareas = [pool.submit(recoger, semillas[i::4]) for i in range(4)]
         muestras = originales()
@@ -127,6 +162,7 @@ def main():
 def ajustar(args, muestras):
     import torch
     from torch.nn import functional as F
+
     from modelo import MundoEspacial
 
     torch.manual_seed(175)
@@ -209,6 +245,7 @@ def ajustar(args, muestras):
         output_names=["logits"],
         opset_version=17,
     )
+    separar_inferencia(args.salida)
     import onnxruntime as ort
 
     sesion = ort.InferenceSession(
@@ -224,7 +261,7 @@ def ajustar(args, muestras):
     datos = dict(
         ejemplos_entrenamiento=len(train),
         ejemplos_validacion=len(val),
-        mundos_docentes=args.mundos,
+        mundos_docentes=args.mundos + args.extra_entrenamiento,
         mundos_validacion=len(np.unique(grupos[val])),
         entropia_cruzada_validacion=mejor,
         referencia_frecuencias=constante,

@@ -1,5 +1,6 @@
 """Explorador de mazmorras generadas con memoria de las salas visitadas."""
 
+import math
 import os
 import secrets
 import sqlite3
@@ -7,6 +8,7 @@ import sys
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from time import perf_counter
 from tkinter import messagebox, ttk
 
 from PIL import Image, ImageTk
@@ -59,6 +61,14 @@ class Explorador:
         self.creacion = None
         self.partida = self.timer = self.mapa_dibujado = None
         self.teclas = set()
+        self.pulsaciones = set()
+        self.foto_juego = None
+        self.reloj_windows = None
+        self.reloj_activo = False
+        if sys.platform == "win32":
+            from ctypes import WinDLL
+
+            self.reloj_windows = WinDLL("winmm")
         self.jugando = False
         root.title("Prince of Persia · Nivel original y mazmorras generadas")
         root.configure(bg=FONDO)
@@ -246,7 +256,11 @@ class Explorador:
 
     def pausar(self):
         self.jugando = False
+        if self.reloj_activo:
+            self.reloj_windows.timeEndPeriod(1)
+            self.reloj_activo = False
         self.teclas.clear()
+        self.pulsaciones.clear()
         if self.timer is not None:
             self.root.after_cancel(self.timer)
             self.timer = None
@@ -268,6 +282,9 @@ class Explorador:
             and not self.jugando
         ):
             self.jugando = True
+            if self.reloj_windows is not None:
+                self.reloj_activo = self.reloj_windows.timeBeginPeriod(1) == 0
+            self.proximo_paso = perf_counter()
             self.play.configure(text="Pausar")
             self.root.focus_set()
             self.tick()
@@ -278,6 +295,8 @@ class Explorador:
             self.alternar()
             return "break"
         if k in TECLAS:
+            if k not in self.teclas:
+                self.pulsaciones.add(k)
             self.teclas.add(k)
             self.iniciar()
             return "break"
@@ -287,8 +306,10 @@ class Explorador:
         if not self.jugando:
             return
         mask = 0
-        for k in self.teclas:
+        # Una pulsación corta entre dos pasos también debe llegar al motor.
+        for k in self.teclas | self.pulsaciones:
             mask |= TECLAS[k]
+        self.pulsaciones.clear()
         if mask & 1:
             mask &= ~2
         if mask & 4:
@@ -303,7 +324,15 @@ class Explorador:
             self.pausar()
         self.mostrar()
         if self.jugando:
-            self.timer = self.root.after(round(1000 * frame.next_ticks / 60), self.tick)
+            periodo = frame.next_ticks / 60
+            self.proximo_paso += periodo
+            ahora = perf_counter()
+            if self.proximo_paso < ahora:
+                # Tras un bloqueo largo, reanudar sin ejecutar pasos en ráfaga.
+                self.proximo_paso = ahora + periodo
+            self.timer = self.root.after(
+                math.ceil(1000 * (self.proximo_paso - ahora)), self.tick
+            )
 
     def rotulo(self):
         f = self.partida.game.frame
@@ -316,8 +345,11 @@ class Explorador:
         p = self.partida
         frame = p.game.frame
         foto = Image.fromarray(frame.rgb).resize((512, 320), Image.Resampling.NEAREST)
-        self.vista.image = ImageTk.PhotoImage(foto)
-        self.vista.configure(image=self.vista.image)
+        if self.foto_juego is None:
+            self.foto_juego = ImageTk.PhotoImage(foto)
+            self.vista.configure(image=self.foto_juego)
+        else:
+            self.foto_juego.paste(foto)
         self.dibujar_mapa()
         self.rotulo()
 

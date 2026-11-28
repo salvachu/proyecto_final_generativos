@@ -57,6 +57,11 @@ def sintetizar(motor, red, detalle, original, seed, intento):
     despues = (
         [] if ampliar_oeste else reservas[len(antes) : len(antes) + rng.randrange(2)]
     )
+    # Alternar la posición del reto al probar variantes. Entrar al combate justo
+    # después de un salto cambia el ritmo de la carrera y la reacción del guardia.
+    if intento % 3 == 2:
+        despues, antes = antes + despues, []
+    sala_pozo = (antes or despues)[0]
     cadena = [2, *antes, 3, *despues, 9]
     for i, sala in enumerate(cadena):
         p = 1952 + 4 * (sala - 1)
@@ -99,7 +104,7 @@ def sintetizar(motor, red, detalle, original, seed, intento):
         )
         mapa = bytearray(escribir(mapa, sala, col, PASILLO))
         base = (sala - 1) * 30
-        if sala == antes[0]:
+        if sala == sala_pozo:
             # Un pozo en el acceso al guardia: la predicción del relieve decide
             # el emplazamiento. Reservar carrera, espacio de salto y aterrizaje.
             candidatos = [c for c in (4, 5, 6) if col[c] >= 12] or [4, 5, 6]

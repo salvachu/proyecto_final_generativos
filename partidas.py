@@ -22,15 +22,17 @@ def avanzar(juego, orden):
 
 
 def huella(frame):
-    return hashlib.sha256(
-        repr((frame.index, frame.state, frame.end)).encode() + frame.rgb.tobytes()
-    ).hexdigest()
+    firma = hashlib.sha256(repr((frame.index, frame.state, frame.end)).encode())
+    firma.update(frame.rgb if frame.rgb.flags.c_contiguous else frame.rgb.tobytes())
+    return firma.hexdigest()
 
 
 class Biblioteca:
     def __init__(self, path):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute("PRAGMA synchronous=FULL")
         self.db.execute("PRAGMA foreign_keys=ON")
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS mundo(

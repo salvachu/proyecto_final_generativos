@@ -2,6 +2,13 @@
 
 Juega el primer nivel original de *Prince of Persia* o explora una variante creada por el world model. Ambas opciones usan SDLPoP para el movimiento, el combate y las puertas. Cada mundo tiene su propia partida y su propio mapa explorado.
 
+## Versiones jugables
+
+- [Versión 1 funcional](https://github.com/salvachu/proyecto_final_generativos/tree/version-1-funcional) conserva el juego, los pesos y la corrección de cámara que se probó con el Mundo 7.
+- [Versión 2 optimizada](https://github.com/salvachu/proyecto_final_generativos/tree/version-2-optimizada). El juego descuenta del intervalo entre pasos el tiempo de dibujo y guardado, reutiliza la imagen de la pantalla y recoge pulsaciones breves de WASD entre dos pasos. Durante el juego en Windows solicita un temporizador de mayor precisión. Cada paso sigue guardándose en SQLite.
+
+En una medición local de 100 pasos de la interfaz de Windows, con el mismo recorrido y el mismo estado e imagen finales, el intervalo medio pasó de 94,73 ms a 83,34 ms. El objetivo del motor era 83,33 ms. El percentil 95 pasó de 96,86 ms a 84,15 ms. Puedes repetir el recorrido con `python medir_interfaz.py` en el entorno del proyecto. Los tiempos dependen del equipo.
+
 ## Abrir y jugar
 
 En la carpeta del proyecto en Windows, ejecuta lo siguiente en PowerShell.
@@ -27,7 +34,7 @@ py -3.13 -m venv .venv
 
 La variante recupera la búsqueda de la espada hacia el oeste, los guardias, las trampas, las rutas a distintas alturas y la salida del nivel original. Se construye al crear el mundo y se descubre al recorrerlo. La semilla determina qué tramos se amplían y el punto de caída inicial y dónde aparece la espada dentro de su sala.
 
-1. La red espacial ONNX propone las diez columnas de cada galería nueva. Recibe imágenes reales del motor en una sala de referencia, las columnas de la vecina, la dirección y una acción de avance. Las galerías pueden extender los accesos al guardia o los dos pisos del sector occidental. En el acceso al guardia, el relieve propuesto sirve para situar un pozo con pinchos entre dos zonas de carrera y aterrizaje.
+1. La red espacial ONNX propone las diez columnas de cada galería nueva. Recibe imágenes reales del motor en una sala de referencia, las columnas de la vecina, la dirección y una acción de avance. V2 reutiliza la codificación de las imágenes para las diez columnas. El reentrenamiento añade 32 mundos docentes a los 96 anteriores. En los mismos 222 ejemplos de 12 mundos reservados, la entropía cruzada por columna bajó de 1,079 a 0,978. Las galerías pueden extender los accesos al guardia o los dos pisos del sector occidental. Antes o después del guardia, el relieve propuesto sirve para situar un pozo con pinchos entre dos zonas de carrera y aterrizaje.
 2. Una segunda red, entrenada para reconstruir casillas ocultas de las salas del nivel 1, muestrea suelo, pilares, escombros, antorchas y partes del techo según las casillas próximas. El entrenamiento final usa las 21 salas del plano original. En una prueba previa con cuatro salas reservadas, la entropía cruzada fue 1,018.
 3. El ensamblado conserva la estructura de las salas de misión, los enlaces entre plantas y los mecanismos originales. El método combina terreno aprendido y diseño original. Antes de ofrecer cada mundo, un jugador automático debe llegar al evento nativo de fin de nivel con las teclas normales.
 4. SQLite guarda las acciones y los viajes. Al abrir una partida, la aplicación reproduce el historial y comprueba la imagen y el estado del motor. Se pueden retomar también los mundos de las versiones anteriores.
@@ -40,9 +47,9 @@ La variante recupera la búsqueda de la espada hacia el oeste, los guardias, las
 
 La prueba recorre el original y ocho mapas diferentes, verifica los enlaces bidireccionales y comprueba que solo se pueda viajar a salas conocidas desde la partida. También prueba la reanudación y, en encuentros aislados con el motor, la recogida de la espada y su uso frente a un guardia.
 
-Para reproducir el entrenamiento, instala `requirements.txt`. Ejecuta `entrenar_salas.py` para la red espacial y `entrenar_teselas.py` para el modelo de detalle. Los pesos de juego están en `resultados/mundo_salas.onnx` y `resultados/teselas_nivel1.npz`. En Linux compila el motor con el parche actualizado siguiendo `sdlpop-recorder/README.md` en una carpeta nueva.
+Para reproducir el entrenamiento, instala `requirements.txt`. Ejecuta `entrenar_salas.py` para la red espacial y `entrenar_teselas.py` para el modelo de detalle. En `resultados/` están el checkpoint de PyTorch `mundo_espacial.pt`, la exportación completa `mundo_salas.onnx`, las dos partes que usa la interfaz (`contexto_sala.onnx` y `columnas_sala.onnx`) y los pesos de detalle `teselas_nivel1.npz`. En Linux compila el motor con el parche actualizado siguiendo `sdlpop-recorder/README.md` en una carpeta nueva.
 
-La primera versión generaba pasillos y un sótano al descubrirlos. Sus experimentos y entregables siguen disponibles en la [memoria de generación](output/pdf/Memoria_generacion.pdf), la [evaluación visual](PREDICCION.md) y la [entrega histórica v1.0.0](https://github.com/salvachu/proyecto_final_generativos/releases/tag/v1.0.0).
+La entrega histórica v1.0.0 generaba pasillos y un sótano al descubrirlos. Sus experimentos y entregables siguen disponibles en la [memoria de generación](output/pdf/Memoria_generacion.pdf), la [evaluación visual](PREDICCION.md) y la [entrega histórica v1.0.0](https://github.com/salvachu/proyecto_final_generativos/releases/tag/v1.0.0).
 
 ## Referencias
 

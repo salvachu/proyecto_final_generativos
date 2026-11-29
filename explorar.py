@@ -70,7 +70,7 @@ class Explorador:
 
             self.reloj_windows = WinDLL("winmm")
         self.jugando = False
-        root.title("Prince of Persia · Nivel original y mazmorras generadas")
+        root.title("Prince of Persia · V3 · Nivel original y mazmorras generadas")
         root.configure(bg=FONDO)
         main = tk.Frame(root, bg=FONDO, padx=18, pady=14)
         main.pack()

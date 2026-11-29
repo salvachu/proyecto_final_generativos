@@ -1,9 +1,463 @@
 {
-  "ejemplos_entrenamiento": 3260,
+  "ejemplos_entrenamiento": 15728,
   "ejemplos_validacion": 222,
-  "mundos_docentes": 128,
+  "mundos_docentes": 524,
   "mundos_validacion": 12,
-  "entropia_cruzada_validacion": 0.9776910543441772,
-  "referencia_frecuencias": 1.992404059046687,
-  "error_max_exportacion": 7.62939453125e-06
+  "entropia_cruzada_validacion": 0.40120458602905273,
+  "mundos_entrenamiento_simulados": 512,
+  "mundos_docentes_adicionales_sin_simulacion": 1024,
+  "ejemplos_prueba": 937,
+  "mundos_prueba": 48,
+  "seleccion": {
+    "semilla": 175,
+    "paso": 6800
+  },
+  "validacion_referencia": {
+    "entropia": 0.9776910543441772,
+    "entropia_cruces": 1.640885353088379,
+    "acierto": 0.662162184715271,
+    "cruces": 54
+  },
+  "validacion_final": {
+    "entropia": 0.40120458602905273,
+    "entropia_cruces": 1.3106740713119507,
+    "acierto": 0.8481982350349426,
+    "cruces": 54
+  },
+  "prueba_referencia": {
+    "entropia": 0.946797251701355,
+    "entropia_cruces": 1.6144542694091797,
+    "acierto": 0.6737459897994995,
+    "cruces": 222
+  },
+  "prueba_final": {
+    "entropia": 0.39996981620788574,
+    "entropia_cruces": 1.315226435661316,
+    "acierto": 0.8482390642166138,
+    "cruces": 222
+  },
+  "candidatos": [
+    {
+      "semilla": 175,
+      "tasa": 0.0008,
+      "cruces_por_lote": 40,
+      "validacion": [
+        {
+          "paso": 400,
+          "entropia": 0.6675700545310974,
+          "entropia_cruces": 1.339025616645813,
+          "acierto": 0.7635135054588318,
+          "cruces": 54
+        },
+        {
+          "paso": 800,
+          "entropia": 0.5589773654937744,
+          "entropia_cruces": 1.3144055604934692,
+          "acierto": 0.8004504442214966,
+          "cruces": 54
+        },
+        {
+          "paso": 1200,
+          "entropia": 0.4915466904640198,
+          "entropia_cruces": 1.2995558977127075,
+          "acierto": 0.8252252340316772,
+          "cruces": 54
+        },
+        {
+          "paso": 1600,
+          "entropia": 0.4590339958667755,
+          "entropia_cruces": 1.2936123609542847,
+          "acierto": 0.8360360860824585,
+          "cruces": 54
+        },
+        {
+          "paso": 2000,
+          "entropia": 0.4405308961868286,
+          "entropia_cruces": 1.3038967847824097,
+          "acierto": 0.8355855941772461,
+          "cruces": 54
+        },
+        {
+          "paso": 2400,
+          "entropia": 0.43143779039382935,
+          "entropia_cruces": 1.3097971677780151,
+          "acierto": 0.8369369506835938,
+          "cruces": 54
+        },
+        {
+          "paso": 2800,
+          "entropia": 0.4192008972167969,
+          "entropia_cruces": 1.2951819896697998,
+          "acierto": 0.8382883071899414,
+          "cruces": 54
+        },
+        {
+          "paso": 3200,
+          "entropia": 0.4214576184749603,
+          "entropia_cruces": 1.300850510597229,
+          "acierto": 0.8432432413101196,
+          "cruces": 54
+        },
+        {
+          "paso": 3600,
+          "entropia": 0.41676080226898193,
+          "entropia_cruces": 1.30843186378479,
+          "acierto": 0.8495495915412903,
+          "cruces": 54
+        },
+        {
+          "paso": 4000,
+          "entropia": 0.4108135402202606,
+          "entropia_cruces": 1.3190526962280273,
+          "acierto": 0.8486486673355103,
+          "cruces": 54
+        },
+        {
+          "paso": 4400,
+          "entropia": 0.4056735336780548,
+          "entropia_cruces": 1.3082680702209473,
+          "acierto": 0.8522522449493408,
+          "cruces": 54
+        },
+        {
+          "paso": 4800,
+          "entropia": 0.4089653193950653,
+          "entropia_cruces": 1.312281847000122,
+          "acierto": 0.843693733215332,
+          "cruces": 54
+        },
+        {
+          "paso": 5200,
+          "entropia": 0.40333911776542664,
+          "entropia_cruces": 1.320741891860962,
+          "acierto": 0.8454955220222473,
+          "cruces": 54
+        },
+        {
+          "paso": 5600,
+          "entropia": 0.4052412807941437,
+          "entropia_cruces": 1.3069519996643066,
+          "acierto": 0.8472973108291626,
+          "cruces": 54
+        },
+        {
+          "paso": 6000,
+          "entropia": 0.4056810736656189,
+          "entropia_cruces": 1.3145499229431152,
+          "acierto": 0.8445945978164673,
+          "cruces": 54
+        },
+        {
+          "paso": 6400,
+          "entropia": 0.4050613045692444,
+          "entropia_cruces": 1.3182119131088257,
+          "acierto": 0.846846878528595,
+          "cruces": 54
+        },
+        {
+          "paso": 6800,
+          "entropia": 0.40120458602905273,
+          "entropia_cruces": 1.3106740713119507,
+          "acierto": 0.8481982350349426,
+          "cruces": 54
+        },
+        {
+          "paso": 7200,
+          "entropia": 0.40183356404304504,
+          "entropia_cruces": 1.313382863998413,
+          "acierto": 0.8450450897216797,
+          "cruces": 54
+        },
+        {
+          "paso": 7600,
+          "entropia": 0.40289777517318726,
+          "entropia_cruces": 1.3167601823806763,
+          "acierto": 0.8405405879020691,
+          "cruces": 54
+        },
+        {
+          "paso": 8000,
+          "entropia": 0.40492886304855347,
+          "entropia_cruces": 1.3186026811599731,
+          "acierto": 0.8423423767089844,
+          "cruces": 54
+        }
+      ]
+    },
+    {
+      "semilla": 317,
+      "tasa": 0.0005,
+      "cruces_por_lote": 64,
+      "validacion": [
+        {
+          "paso": 400,
+          "entropia": 0.76125168800354,
+          "entropia_cruces": 1.3347936868667603,
+          "acierto": 0.7270270586013794,
+          "cruces": 54
+        },
+        {
+          "paso": 800,
+          "entropia": 0.683485746383667,
+          "entropia_cruces": 1.323400855064392,
+          "acierto": 0.7463964223861694,
+          "cruces": 54
+        },
+        {
+          "paso": 1200,
+          "entropia": 0.6160388588905334,
+          "entropia_cruces": 1.304219126701355,
+          "acierto": 0.7905405759811401,
+          "cruces": 54
+        },
+        {
+          "paso": 1600,
+          "entropia": 0.5613216757774353,
+          "entropia_cruces": 1.285302758216858,
+          "acierto": 0.796846866607666,
+          "cruces": 54
+        },
+        {
+          "paso": 2000,
+          "entropia": 0.5273032188415527,
+          "entropia_cruces": 1.2855488061904907,
+          "acierto": 0.8067567944526672,
+          "cruces": 54
+        },
+        {
+          "paso": 2400,
+          "entropia": 0.5069003701210022,
+          "entropia_cruces": 1.2887446880340576,
+          "acierto": 0.819369375705719,
+          "cruces": 54
+        },
+        {
+          "paso": 2800,
+          "entropia": 0.4862557649612427,
+          "entropia_cruces": 1.2720388174057007,
+          "acierto": 0.8270270228385925,
+          "cruces": 54
+        },
+        {
+          "paso": 3200,
+          "entropia": 0.4668390154838562,
+          "entropia_cruces": 1.2714201211929321,
+          "acierto": 0.8351351618766785,
+          "cruces": 54
+        },
+        {
+          "paso": 3600,
+          "entropia": 0.4626883864402771,
+          "entropia_cruces": 1.2661153078079224,
+          "acierto": 0.8342342376708984,
+          "cruces": 54
+        },
+        {
+          "paso": 4000,
+          "entropia": 0.4557601511478424,
+          "entropia_cruces": 1.2773274183273315,
+          "acierto": 0.8369369506835938,
+          "cruces": 54
+        },
+        {
+          "paso": 4400,
+          "entropia": 0.4533407688140869,
+          "entropia_cruces": 1.2735207080841064,
+          "acierto": 0.8369369506835938,
+          "cruces": 54
+        },
+        {
+          "paso": 4800,
+          "entropia": 0.44146960973739624,
+          "entropia_cruces": 1.2757936716079712,
+          "acierto": 0.841891884803772,
+          "cruces": 54
+        },
+        {
+          "paso": 5200,
+          "entropia": 0.445785790681839,
+          "entropia_cruces": 1.2850228548049927,
+          "acierto": 0.8324324488639832,
+          "cruces": 54
+        },
+        {
+          "paso": 5600,
+          "entropia": 0.4412959814071655,
+          "entropia_cruces": 1.2780452966690063,
+          "acierto": 0.8400900959968567,
+          "cruces": 54
+        },
+        {
+          "paso": 6000,
+          "entropia": 0.4415591359138489,
+          "entropia_cruces": 1.2788738012313843,
+          "acierto": 0.8333333730697632,
+          "cruces": 54
+        },
+        {
+          "paso": 6400,
+          "entropia": 0.4393771290779114,
+          "entropia_cruces": 1.2812106609344482,
+          "acierto": 0.8319820165634155,
+          "cruces": 54
+        },
+        {
+          "paso": 6800,
+          "entropia": 0.4384504556655884,
+          "entropia_cruces": 1.279311180114746,
+          "acierto": 0.8369369506835938,
+          "cruces": 54
+        }
+      ]
+    },
+    {
+      "semilla": 911,
+      "tasa": 0.00035,
+      "cruces_por_lote": 48,
+      "validacion": [
+        {
+          "paso": 400,
+          "entropia": 0.7640637755393982,
+          "entropia_cruces": 1.3640694618225098,
+          "acierto": 0.7292792797088623,
+          "cruces": 54
+        },
+        {
+          "paso": 800,
+          "entropia": 0.6889413595199585,
+          "entropia_cruces": 1.3468011617660522,
+          "acierto": 0.7558558583259583,
+          "cruces": 54
+        },
+        {
+          "paso": 1200,
+          "entropia": 0.6347505450248718,
+          "entropia_cruces": 1.328163743019104,
+          "acierto": 0.7819820046424866,
+          "cruces": 54
+        },
+        {
+          "paso": 1600,
+          "entropia": 0.5791921615600586,
+          "entropia_cruces": 1.303044080734253,
+          "acierto": 0.795945942401886,
+          "cruces": 54
+        },
+        {
+          "paso": 2000,
+          "entropia": 0.5465618968009949,
+          "entropia_cruces": 1.303283929824829,
+          "acierto": 0.8058558702468872,
+          "cruces": 54
+        },
+        {
+          "paso": 2400,
+          "entropia": 0.5161460638046265,
+          "entropia_cruces": 1.2958903312683105,
+          "acierto": 0.8180180191993713,
+          "cruces": 54
+        },
+        {
+          "paso": 2800,
+          "entropia": 0.49945586919784546,
+          "entropia_cruces": 1.2916855812072754,
+          "acierto": 0.8225225210189819,
+          "cruces": 54
+        },
+        {
+          "paso": 3200,
+          "entropia": 0.49246495962142944,
+          "entropia_cruces": 1.2946451902389526,
+          "acierto": 0.8216216564178467,
+          "cruces": 54
+        },
+        {
+          "paso": 3600,
+          "entropia": 0.47704991698265076,
+          "entropia_cruces": 1.290948748588562,
+          "acierto": 0.8319820165634155,
+          "cruces": 54
+        },
+        {
+          "paso": 4000,
+          "entropia": 0.46686050295829773,
+          "entropia_cruces": 1.2948665618896484,
+          "acierto": 0.8292793035507202,
+          "cruces": 54
+        },
+        {
+          "paso": 4400,
+          "entropia": 0.46224042773246765,
+          "entropia_cruces": 1.2886158227920532,
+          "acierto": 0.8310810923576355,
+          "cruces": 54
+        },
+        {
+          "paso": 4800,
+          "entropia": 0.4547523558139801,
+          "entropia_cruces": 1.2842458486557007,
+          "acierto": 0.8351351618766785,
+          "cruces": 54
+        },
+        {
+          "paso": 5200,
+          "entropia": 0.4547407627105713,
+          "entropia_cruces": 1.2962934970855713,
+          "acierto": 0.8400900959968567,
+          "cruces": 54
+        },
+        {
+          "paso": 5600,
+          "entropia": 0.45132818818092346,
+          "entropia_cruces": 1.2926368713378906,
+          "acierto": 0.8355855941772461,
+          "cruces": 54
+        },
+        {
+          "paso": 6000,
+          "entropia": 0.4484752416610718,
+          "entropia_cruces": 1.2946374416351318,
+          "acierto": 0.8355855941772461,
+          "cruces": 54
+        },
+        {
+          "paso": 6400,
+          "entropia": 0.4465145468711853,
+          "entropia_cruces": 1.2881639003753662,
+          "acierto": 0.8337838053703308,
+          "cruces": 54
+        },
+        {
+          "paso": 6800,
+          "entropia": 0.44230809807777405,
+          "entropia_cruces": 1.290534496307373,
+          "acierto": 0.8364865183830261,
+          "cruces": 54
+        },
+        {
+          "paso": 7200,
+          "entropia": 0.44220760464668274,
+          "entropia_cruces": 1.2918483018875122,
+          "acierto": 0.8378378748893738,
+          "cruces": 54
+        },
+        {
+          "paso": 7600,
+          "entropia": 0.4402039647102356,
+          "entropia_cruces": 1.288914442062378,
+          "acierto": 0.8342342376708984,
+          "cruces": 54
+        },
+        {
+          "paso": 8000,
+          "entropia": 0.4406681954860687,
+          "entropia_cruces": 1.292409062385559,
+          "acierto": 0.8342342376708984,
+          "cruces": 54
+        }
+      ]
+    }
+  ],
+  "referencia_frecuencias": 1.9486855711961275,
+  "error_max_exportacion": 9.5367431640625e-06
 }

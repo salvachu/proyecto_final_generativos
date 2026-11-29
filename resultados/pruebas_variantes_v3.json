@@ -1,0 +1,204 @@
+{
+  "resumen": {
+    "mundos": 24,
+    "completados": 24,
+    "primera_propuesta": 3,
+    "mundos_distintos": 24,
+    "relieves_distintos": 24,
+    "media_intentos": 2.6666666666666665
+  },
+  "partidas": [
+    {
+      "semilla": 76100,
+      "intentos": 3,
+      "pasos": 553,
+      "salas": 24,
+      "firma": "e61781b8e8511cfa58915f159529a3f3092393168f8b60b1db0c38c714186f32",
+      "relieve": "124fced050a881de2aeb435769a736685988bbfe65debc31fffc26e8914b1465"
+    },
+    {
+      "semilla": 76101,
+      "intentos": 3,
+      "pasos": 455,
+      "salas": 23,
+      "firma": "334fb16ae4f77bab35c3562946e228de0b89f212d6bcecc5fcdd5b8c04a3581e",
+      "relieve": "23d74f11c76b15d2fc49a057413adf37cac89f7dab2e63d0ee45172fd53d059c"
+    },
+    {
+      "semilla": 76102,
+      "intentos": 2,
+      "pasos": 335,
+      "salas": 24,
+      "firma": "63c74f1688a9b63321a0bf8c836e8c38a73e520f7e1bb84737c9e07a4d7e489a",
+      "relieve": "2ea77930d9d31d9445fa645063f70016e4c05f93d21ec032578ab6912dfffe6a"
+    },
+    {
+      "semilla": 76103,
+      "intentos": 3,
+      "pasos": 449,
+      "salas": 23,
+      "firma": "b4786f9ff66f908d96137d280e93c9e19cd1038b87f96a56ff45b0009b4bdec6",
+      "relieve": "f0788a552f8e5c58b883c44e669450034e2b9cc3ee158f5fb807aa2f5dc10d94"
+    },
+    {
+      "semilla": 76104,
+      "intentos": 3,
+      "pasos": 454,
+      "salas": 23,
+      "firma": "e919c6a938fb57f4b4ba570449a1c7315efe33d0b46b46d12faaea6d736fd6d2",
+      "relieve": "038b7c1fa1e21e6c0ef6c01edbfbce8bf9f542af294827c4d7f1b5783f749ab5"
+    },
+    {
+      "semilla": 76105,
+      "intentos": 3,
+      "pasos": 486,
+      "salas": 24,
+      "firma": "98afaffb4c4316bc4aa0a981de283b0bd3cca6ff882c88df98fe311b42ee170b",
+      "relieve": "c7f525dbc722d5799649409a28272bdaff70ab557e64aa7245bc0a840909b0bf"
+    },
+    {
+      "semilla": 76106,
+      "intentos": 3,
+      "pasos": 449,
+      "salas": 23,
+      "firma": "958b3b69d5c04d866abbeb1e9f8bc8150d005cf561829669f15823bbe69627c8",
+      "relieve": "7123a575efc1eeccbe464949eab80b42072aec650ae699894bdb37f2bae3c9b2"
+    },
+    {
+      "semilla": 76107,
+      "intentos": 3,
+      "pasos": 438,
+      "salas": 23,
+      "firma": "bd5a7147e25211f133b94f67e23ff32e5524283ef5770258580d38b013a4eee3",
+      "relieve": "eef4a595b2af09980392e883a4a0db7a74b9a6d43e2ac02d97c8250acbbe6522"
+    },
+    {
+      "semilla": 76108,
+      "intentos": 2,
+      "pasos": 328,
+      "salas": 24,
+      "firma": "014d2d3e44b33b9bdcdfe6ea092205e44fb3a706aac3c55c49cc821da2a7dde2",
+      "relieve": "41cf7d4b6f25337872a7871700052eebc35384d28640d8520808031607be533a"
+    },
+    {
+      "semilla": 76109,
+      "intentos": 3,
+      "pasos": 353,
+      "salas": 24,
+      "firma": "313ea63bf4d11ef9dc96bdbd3bbc7993b6b4c0eaa4b330cf5871d2acf1502bd2",
+      "relieve": "5e04a486b459e9f7f2fea29eeab34ca92ab5e7870f53bfe1d93426cb519e582f"
+    },
+    {
+      "semilla": 76110,
+      "intentos": 3,
+      "pasos": 342,
+      "salas": 22,
+      "firma": "0fb85495e827fe25eab27661cbf0f73cab390b40a37045531a345cd53c34c976",
+      "relieve": "2fc97e0e566203ef194c92ca74fdce956a253bffe282b76bbb1862a7cbdf3201"
+    },
+    {
+      "semilla": 76111,
+      "intentos": 3,
+      "pasos": 343,
+      "salas": 24,
+      "firma": "86f54e3f1ed285eca80ba50c377c4c3cc40f7420a6459ef0e3626792f8a3bcad",
+      "relieve": "e574c3c70128bc1c86958a74634a72f94e5cce9499d3ba020ffb06660ae741c0"
+    },
+    {
+      "semilla": 76112,
+      "intentos": 1,
+      "pasos": 342,
+      "salas": 24,
+      "firma": "6f93ab9bdf723dcef014a2ab3fbee38716b56ddcf97032f6cd8077343ffba23e",
+      "relieve": "8905c42576699771c3971abf1acf16161c3a86ddd3b94fcec43f8f78d1ab8d17"
+    },
+    {
+      "semilla": 76113,
+      "intentos": 3,
+      "pasos": 342,
+      "salas": 24,
+      "firma": "8272d7d6e928354f25f06be6708b0096023bca8111fa863f45667ab34570c63d",
+      "relieve": "9f2f6884ce181e2f4285d49e5d5d3a0cc0a6c0fa0c76fa3eea148105a79c31b1"
+    },
+    {
+      "semilla": 76114,
+      "intentos": 3,
+      "pasos": 332,
+      "salas": 24,
+      "firma": "42309b0979dedb954d57f88b1a9230fd4a1a61586eb61c6b67d527f03d8af4f7",
+      "relieve": "e59241971e09bff0a552058599579b384c3da03b2592fab59c44424e37a00098"
+    },
+    {
+      "semilla": 76115,
+      "intentos": 3,
+      "pasos": 558,
+      "salas": 24,
+      "firma": "cc27f21e676609812090aa00560d117db7727c11da0c473928560f06247e3d11",
+      "relieve": "efa8e1a5f72b0fb2ba9e9714f991493138badca1edbeb0bda6a913868b3906c7"
+    },
+    {
+      "semilla": 76116,
+      "intentos": 3,
+      "pasos": 434,
+      "salas": 23,
+      "firma": "48795a3d2296078876baf35291cd1bd8653436607e0e5c901caeb32844d134f2",
+      "relieve": "d18df2fdc21d29648019ebc18d09b5767a8f85990c9e1661686ec7f72481723b"
+    },
+    {
+      "semilla": 76117,
+      "intentos": 3,
+      "pasos": 542,
+      "salas": 24,
+      "firma": "2d44fe16db9259327f06ef0ce4baab7501ed01d1cfbaf256e9932e1dabb8c4cb",
+      "relieve": "33e38d6391c130cd9956703a309c5439534f3133781c757c827c4d2774ecd742"
+    },
+    {
+      "semilla": 76118,
+      "intentos": 1,
+      "pasos": 336,
+      "salas": 24,
+      "firma": "3b8cbcc290bbd07f57bf7921c8cbfd94072c88432b2b2ffec3fb47a15f15b46e",
+      "relieve": "099fdbb9e6706023a89bec2d7e52155237583bb58a48e306a95017417f13a874"
+    },
+    {
+      "semilla": 76119,
+      "intentos": 3,
+      "pasos": 449,
+      "salas": 23,
+      "firma": "5e03c3311baab47d1e2b125267f189714e4e7f504bde06e87a8634cfa3efc4ec",
+      "relieve": "b05372362880dd4848920210cf47096cb487109820b5d2b96cb79e174a0ba0bb"
+    },
+    {
+      "semilla": 76120,
+      "intentos": 1,
+      "pasos": 339,
+      "salas": 24,
+      "firma": "33a4c1b9ccd2d68bb1c3f60ef4b5fe3ec1a7a9915cd4674fd54d467669401c7e",
+      "relieve": "12effc6035a0b3676d5caac2e3f1e9afe9667b357d2c5cdfeec0d6fd79fb372c"
+    },
+    {
+      "semilla": 76121,
+      "intentos": 3,
+      "pasos": 540,
+      "salas": 24,
+      "firma": "ae9c18503201dec163d26cc73e2a12c10a40624e031c94876dc7e7f4f1b6bceb",
+      "relieve": "68828c663917f20b04a7b74ee957b3dd2f827a895aecdb79e17ecf9c547bd3fb"
+    },
+    {
+      "semilla": 76122,
+      "intentos": 3,
+      "pasos": 333,
+      "salas": 24,
+      "firma": "d39e0ab40ecfacdc919cddf705ab7554a0ec8826f9a1b6c93d9ccb3ba8b8c81e",
+      "relieve": "959f9b33b2aed02e03005d8dc68a55ed4d76a91f32253781ccbc6de8ce7fa508"
+    },
+    {
+      "semilla": 76123,
+      "intentos": 3,
+      "pasos": 355,
+      "salas": 22,
+      "firma": "e44da5c1dc7313ab8c56ad04abd6d9ce8ed0f7ae5bfaea2a1e7f44b98c9d2252",
+      "relieve": "802e8482e57bf9e5e2b1c59ea0f65b2ad1c9f193f8afbdaafddaa70dd6ac64bd"
+    }
+  ]
+}

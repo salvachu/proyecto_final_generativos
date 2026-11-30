@@ -13,8 +13,9 @@ from tkinter import messagebox, ttk
 
 from PIL import Image, ImageTk
 
+from misiones import nueva_mision
 from niveles import MOTOR, RECURSO, Game, MotorTemporal
-from palacio import nuevo_palacio, posiciones
+from palacio import posiciones
 from partidas import Biblioteca, Partida
 from salas import GeneradorNeuronal
 
@@ -70,7 +71,7 @@ class Explorador:
 
             self.reloj_windows = WinDLL("winmm")
         self.jugando = False
-        root.title("Prince of Persia · V3 · Nivel original y mazmorras generadas")
+        root.title("Prince of Persia · V4 · Nivel original y mazmorras generadas")
         root.configure(bg=FONDO)
         main = tk.Frame(root, bg=FONDO, padx=18, pady=14)
         main.pack()
@@ -175,7 +176,7 @@ class Explorador:
         # El motor y SQLite de la partida activa pertenecen al hilo de la interfaz.
         motor = MotorTemporal()
         try:
-            return nuevo_palacio(motor, self.modelo, seed)
+            return nueva_mision(motor, self.modelo, seed)
         finally:
             motor.cerrar()
 
@@ -196,7 +197,7 @@ class Explorador:
             mapa, ruta = self.creacion.result()
             self.motor.cargar(mapa)
             with Game(self.motor.ruta, 1, seed) as g:
-                mundo = self.bib.crear(seed, mapa, ruta, g.frame, tipo="palacio")
+                mundo = self.bib.crear(seed, mapa, ruta, g.frame, tipo="mision_v4")
             self.abrir(mundo)
         except (OSError, ValueError, RuntimeError, sqlite3.Error) as e:
             messagebox.showerror("Creación del nivel", str(e), parent=self.root)

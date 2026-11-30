@@ -1,0 +1,1612 @@
+{
+  "completados": 64,
+  "terrenos_distintos": 64,
+  "sectores": {
+    "izquierda arriba": 16,
+    "derecha arriba": 16,
+    "izquierda abajo": 16,
+    "derecha abajo": 16
+  },
+  "mundos": [
+    {
+      "semilla": 89400,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        2,
+        2
+      ],
+      "salida": [
+        7,
+        3
+      ],
+      "guardia": [
+        3,
+        2
+      ],
+      "salas": 17,
+      "visitadas": 7,
+      "pasos": 540,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "46ba6eedc96d71bdafa9b464f0155dc9f08a32ef969d0a40770437367bf46cee"
+    },
+    {
+      "semilla": 89401,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        7,
+        2
+      ],
+      "salida": [
+        4,
+        3
+      ],
+      "guardia": [
+        3,
+        2
+      ],
+      "salas": 16,
+      "visitadas": 5,
+      "pasos": 447,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "dc78a2154217f6aa36173ec9625c3ba328b81403ffa2b901a225fa9dc2dbf9d0"
+    },
+    {
+      "semilla": 89402,
+      "inicio": [
+        5,
+        2
+      ],
+      "espada": [
+        2,
+        3
+      ],
+      "salida": [
+        6,
+        2
+      ],
+      "guardia": [
+        7,
+        3
+      ],
+      "salas": 16,
+      "visitadas": 7,
+      "pasos": 658,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "4bc7d23853a3f7c233da60333cbc2ff9b15ea9ded5598ed98fc7b8cca59d7f08"
+    },
+    {
+      "semilla": 89403,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        6,
+        4
+      ],
+      "salida": [
+        3,
+        2
+      ],
+      "guardia": [
+        3,
+        1
+      ],
+      "salas": 20,
+      "visitadas": 7,
+      "pasos": 605,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "922c45ca4f45ab43f0ca36c38cb9f3b9ce25f2a74ae5d00dc4b1493f528d2df0"
+    },
+    {
+      "semilla": 89404,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        2,
+        1
+      ],
+      "salida": [
+        5,
+        3
+      ],
+      "guardia": [
+        5,
+        2
+      ],
+      "salas": 16,
+      "visitadas": 9,
+      "pasos": 676,
+      "combate": false,
+      "cambio_galeria": true,
+      "terreno": "ab19f53ffee40f15f659154853ab7f2f2cbef26eaac008b4c6a5a91fb6d385ed"
+    },
+    {
+      "semilla": 89405,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        6,
+        1
+      ],
+      "salida": [
+        3,
+        1
+      ],
+      "guardia": [
+        2,
+        3
+      ],
+      "salas": 18,
+      "visitadas": 7,
+      "pasos": 798,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "a959a870f1a5ade0f8e8c1378cc0a2cf089ba110ac0aab32568854ef5a6beb4d"
+    },
+    {
+      "semilla": 89406,
+      "inicio": [
+        3,
+        3
+      ],
+      "espada": [
+        1,
+        4
+      ],
+      "salida": [
+        7,
+        3
+      ],
+      "guardia": [
+        5,
+        3
+      ],
+      "salas": 20,
+      "visitadas": 10,
+      "pasos": 904,
+      "combate": true,
+      "cambio_galeria": false,
+      "terreno": "4fc937e49273f0b96fd247747c8d25f2524a8d95945a448aec9aed75da7557d5"
+    },
+    {
+      "semilla": 89407,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        6,
+        4
+      ],
+      "salida": [
+        2,
+        3
+      ],
+      "guardia": [
+        2,
+        2
+      ],
+      "salas": 20,
+      "visitadas": 9,
+      "pasos": 592,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "f6465ddd4e29872bba9303bbd7ef5d51f83ac250d3f29814917e4dd1d4d220e8"
+    },
+    {
+      "semilla": 89408,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        2,
+        2
+      ],
+      "salida": [
+        1,
+        2
+      ],
+      "guardia": [
+        1,
+        1
+      ],
+      "salas": 16,
+      "visitadas": 5,
+      "pasos": 356,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "4adb0caf64a463f9cf22ddf2c5f5a79d9100c6e4c7cfcaf9e40e9f2e32e7ad38"
+    },
+    {
+      "semilla": 89409,
+      "inicio": [
+        3,
+        3
+      ],
+      "espada": [
+        6,
+        2
+      ],
+      "salida": [
+        1,
+        4
+      ],
+      "guardia": [
+        7,
+        1
+      ],
+      "salas": 18,
+      "visitadas": 8,
+      "pasos": 806,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "c976feaa4859f3970f438acfd792e042fb24373543cabf63028f4ea295e938b7"
+    },
+    {
+      "semilla": 89410,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        2,
+        3
+      ],
+      "salida": [
+        5,
+        2
+      ],
+      "guardia": [
+        6,
+        3
+      ],
+      "salas": 20,
+      "visitadas": 5,
+      "pasos": 695,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "2281e9c431e5e4ec07255b77cbf43cb830ac9884dd1c5f330d43ac0f14285475"
+    },
+    {
+      "semilla": 89411,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        6,
+        3
+      ],
+      "salida": [
+        1,
+        2
+      ],
+      "guardia": [
+        5,
+        3
+      ],
+      "salas": 19,
+      "visitadas": 10,
+      "pasos": 1096,
+      "combate": false,
+      "cambio_galeria": true,
+      "terreno": "24a8f3015c3061b1d329d41616eaee56aca71e96e2010aebd46008af8f22614f"
+    },
+    {
+      "semilla": 89412,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        1,
+        2
+      ],
+      "salida": [
+        6,
+        3
+      ],
+      "guardia": [
+        3,
+        1
+      ],
+      "salas": 18,
+      "visitadas": 7,
+      "pasos": 777,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "d6a7f10476b090b251c0b405e3f6fcc1fadc198f47b609a8b59f6438fca3fcd4"
+    },
+    {
+      "semilla": 89413,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        5,
+        1
+      ],
+      "salida": [
+        2,
+        1
+      ],
+      "guardia": [
+        1,
+        2
+      ],
+      "salas": 18,
+      "visitadas": 6,
+      "pasos": 505,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "64f551cfdee19eeb52bd4149bae30a8e2e9994ece8a9b13a89126155c29b4541"
+    },
+    {
+      "semilla": 89414,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        2,
+        3
+      ],
+      "salida": [
+        5,
+        4
+      ],
+      "guardia": [
+        5,
+        3
+      ],
+      "salas": 17,
+      "visitadas": 11,
+      "pasos": 839,
+      "combate": false,
+      "cambio_galeria": true,
+      "terreno": "10f110b8810cf2a49120b53cb67098b7c27c3a6bbadbe9fefdf166e993f93a3d"
+    },
+    {
+      "semilla": 89415,
+      "inicio": [
+        5,
+        2
+      ],
+      "espada": [
+        7,
+        3
+      ],
+      "salida": [
+        3,
+        2
+      ],
+      "guardia": [
+        6,
+        3
+      ],
+      "salas": 16,
+      "visitadas": 8,
+      "pasos": 791,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "87fe1946ad8ce6cbaf9c3bbbff9de533e775e9b2bb71b820281e0a12fea3fc71"
+    },
+    {
+      "semilla": 89416,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        2,
+        1
+      ],
+      "salida": [
+        1,
+        1
+      ],
+      "guardia": [
+        6,
+        4
+      ],
+      "salas": 18,
+      "visitadas": 5,
+      "pasos": 412,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "1f0329ba1c414163e8e302c891ebff4f8b7a4f52b0e4f4713c519f274ea989d3"
+    },
+    {
+      "semilla": 89417,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        6,
+        1
+      ],
+      "salida": [
+        2,
+        3
+      ],
+      "guardia": [
+        4,
+        3
+      ],
+      "salas": 17,
+      "visitadas": 13,
+      "pasos": 1239,
+      "combate": true,
+      "cambio_galeria": true,
+      "terreno": "bac2577d76731622170e9c990a06b8425eab9c3d9d099171b98d83ad04c0da4e"
+    },
+    {
+      "semilla": 89418,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        2,
+        4
+      ],
+      "salida": [
+        6,
+        3
+      ],
+      "guardia": [
+        1,
+        2
+      ],
+      "salas": 21,
+      "visitadas": 6,
+      "pasos": 630,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "c489a89e34f801df2a8529f1fc697921e671539d3a524c52dd4e56d46b394731"
+    },
+    {
+      "semilla": 89419,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        6,
+        4
+      ],
+      "salida": [
+        1,
+        3
+      ],
+      "guardia": [
+        1,
+        2
+      ],
+      "salas": 16,
+      "visitadas": 8,
+      "pasos": 613,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "1338b1e91d2c6a78e29e569dc1aba2788cdc59a0fc5799af288a5d47aa82ed81"
+    },
+    {
+      "semilla": 89420,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        1,
+        1
+      ],
+      "salida": [
+        6,
+        1
+      ],
+      "guardia": [
+        7,
+        2
+      ],
+      "salas": 16,
+      "visitadas": 10,
+      "pasos": 874,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "c098156b91cf544b3d3618223ff7f4096299279ea6190dac749859ae8e930440"
+    },
+    {
+      "semilla": 89421,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        7,
+        2
+      ],
+      "salida": [
+        4,
+        4
+      ],
+      "guardia": [
+        3,
+        3
+      ],
+      "salas": 16,
+      "visitadas": 6,
+      "pasos": 494,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "79b3525362da74604215a907a830824b6b497de8d5fa19a0b21c8298121bbb1b"
+    },
+    {
+      "semilla": 89422,
+      "inicio": [
+        5,
+        2
+      ],
+      "espada": [
+        3,
+        3
+      ],
+      "salida": [
+        7,
+        2
+      ],
+      "guardia": [
+        6,
+        2
+      ],
+      "salas": 15,
+      "visitadas": 6,
+      "pasos": 830,
+      "combate": true,
+      "cambio_galeria": false,
+      "terreno": "8cfe1eb458f46f2faf25cd5e698059c256bd722b9a8beab2c448e0e9ea5d48f3"
+    },
+    {
+      "semilla": 89423,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        7,
+        4
+      ],
+      "salida": [
+        3,
+        2
+      ],
+      "guardia": [
+        2,
+        1
+      ],
+      "salas": 17,
+      "visitadas": 7,
+      "pasos": 714,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "aa8fa4a130b2e1f5413da0f4c5d810acc308d2c11f56db129f0e7550a6290932"
+    },
+    {
+      "semilla": 89424,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        2,
+        1
+      ],
+      "salida": [
+        5,
+        2
+      ],
+      "guardia": [
+        2,
+        2
+      ],
+      "salas": 15,
+      "visitadas": 5,
+      "pasos": 478,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "d3240511bbf885c890aa0d048801cfec31dcd36ff52cb926a7ae219948c1f734"
+    },
+    {
+      "semilla": 89425,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        5,
+        1
+      ],
+      "salida": [
+        2,
+        1
+      ],
+      "guardia": [
+        5,
+        2
+      ],
+      "salas": 18,
+      "visitadas": 6,
+      "pasos": 645,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "09e67a8363a80bc0dfdcebeaa94ee0358aa97b7b827cfe792ec18fc24c30d815"
+    },
+    {
+      "semilla": 89426,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        1,
+        3
+      ],
+      "salida": [
+        5,
+        1
+      ],
+      "guardia": [
+        6,
+        2
+      ],
+      "salas": 16,
+      "visitadas": 8,
+      "pasos": 1064,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "287221c6a9615f6d5e30d27edefcdfd6dd3db27fa4cfd5313a5c7564b6c78069"
+    },
+    {
+      "semilla": 89427,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        5,
+        4
+      ],
+      "salida": [
+        6,
+        3
+      ],
+      "guardia": [
+        5,
+        3
+      ],
+      "salas": 17,
+      "visitadas": 4,
+      "pasos": 324,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "fb04c2826bb7b58cd1ccfe87b506ff82614c5bce97a38c8603c23e580c6f8d69"
+    },
+    {
+      "semilla": 89428,
+      "inicio": [
+        5,
+        2
+      ],
+      "espada": [
+        1,
+        1
+      ],
+      "salida": [
+        7,
+        2
+      ],
+      "guardia": [
+        4,
+        2
+      ],
+      "salas": 18,
+      "visitadas": 10,
+      "pasos": 1160,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "cf13aa5c4f7a8e495cf7be3e8a10fa9940d9fd25de4edeeb9cfe1c0a39f4aa65"
+    },
+    {
+      "semilla": 89429,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        7,
+        1
+      ],
+      "salida": [
+        3,
+        3
+      ],
+      "guardia": [
+        3,
+        2
+      ],
+      "salas": 16,
+      "visitadas": 10,
+      "pasos": 801,
+      "combate": false,
+      "cambio_galeria": true,
+      "terreno": "47b5146e2b2b01508a8663f63285ecf25bf77098b788740108962d13a90674d2"
+    },
+    {
+      "semilla": 89430,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        2,
+        4
+      ],
+      "salida": [
+        6,
+        3
+      ],
+      "guardia": [
+        7,
+        2
+      ],
+      "salas": 19,
+      "visitadas": 6,
+      "pasos": 593,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "73f1e4a77db8ca60c9ea82f032e4b1ab5c71faad327900db53a4dfb8de6bc194"
+    },
+    {
+      "semilla": 89431,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        6,
+        4
+      ],
+      "salida": [
+        1,
+        3
+      ],
+      "guardia": [
+        1,
+        2
+      ],
+      "salas": 16,
+      "visitadas": 8,
+      "pasos": 613,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "628faa0999d0ed3d9ab529b085db8b023bb60e1c3ff6d3a80fe770ab54e53c09"
+    },
+    {
+      "semilla": 89432,
+      "inicio": [
+        5,
+        2
+      ],
+      "espada": [
+        1,
+        1
+      ],
+      "salida": [
+        6,
+        3
+      ],
+      "guardia": [
+        6,
+        2
+      ],
+      "salas": 18,
+      "visitadas": 12,
+      "pasos": 817,
+      "combate": false,
+      "cambio_galeria": true,
+      "terreno": "71c3ab6e65bb109277c7f542322a50ad5c9681cc186f739038514b7c82eb5f0a"
+    },
+    {
+      "semilla": 89433,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        6,
+        2
+      ],
+      "salida": [
+        2,
+        4
+      ],
+      "guardia": [
+        2,
+        3
+      ],
+      "salas": 20,
+      "visitadas": 7,
+      "pasos": 524,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "7c4afc682c4296f152900a19b7b5415dca47fc9c914a9c76f179190f0fb5f30d"
+    },
+    {
+      "semilla": 89434,
+      "inicio": [
+        5,
+        2
+      ],
+      "espada": [
+        3,
+        3
+      ],
+      "salida": [
+        7,
+        2
+      ],
+      "guardia": [
+        6,
+        2
+      ],
+      "salas": 19,
+      "visitadas": 7,
+      "pasos": 777,
+      "combate": true,
+      "cambio_galeria": false,
+      "terreno": "515c69eda6629557091f7aac767ccbd1c012edbebbd3217dfcc5a14f6adcd01e"
+    },
+    {
+      "semilla": 89435,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        7,
+        3
+      ],
+      "salida": [
+        3,
+        2
+      ],
+      "guardia": [
+        2,
+        4
+      ],
+      "salas": 19,
+      "visitadas": 8,
+      "pasos": 976,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "590e8b229ff3c16be4c0dc001db0ec07a5333f0dd802c483537f93eda088dc5d"
+    },
+    {
+      "semilla": 89436,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        4,
+        2
+      ],
+      "salida": [
+        3,
+        2
+      ],
+      "guardia": [
+        3,
+        1
+      ],
+      "salas": 17,
+      "visitadas": 4,
+      "pasos": 307,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "eaa4808a8c881d88b0fef2e5816e846c25818767788f783f786ca619f77d0c8f"
+    },
+    {
+      "semilla": 89437,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        7,
+        1
+      ],
+      "salida": [
+        1,
+        2
+      ],
+      "guardia": [
+        4,
+        4
+      ],
+      "salas": 18,
+      "visitadas": 11,
+      "pasos": 1128,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "206bde7d6a3471a5b5bdc41a8e471124358b535cb8f4624e4084b1c6766c63ae"
+    },
+    {
+      "semilla": 89438,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        3,
+        4
+      ],
+      "salida": [
+        6,
+        3
+      ],
+      "guardia": [
+        7,
+        2
+      ],
+      "salas": 18,
+      "visitadas": 5,
+      "pasos": 483,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "40f1925229b2b289444a2a9c8e3765888034fcdbb74647ae88c8615feb5c48ee"
+    },
+    {
+      "semilla": 89439,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        7,
+        3
+      ],
+      "salida": [
+        2,
+        1
+      ],
+      "guardia": [
+        7,
+        4
+      ],
+      "salas": 17,
+      "visitadas": 8,
+      "pasos": 883,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "456c7b7e3f1970ee121e9bd2fef12278fd97d75a02eae8230eec7e040f99d5fb"
+    },
+    {
+      "semilla": 89440,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        3,
+        2
+      ],
+      "salida": [
+        6,
+        4
+      ],
+      "guardia": [
+        7,
+        2
+      ],
+      "salas": 21,
+      "visitadas": 6,
+      "pasos": 410,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "7fffd18a9202ad49bd16cdce027c5e60317cbd1a4f191e8ae52106e67a79acbf"
+    },
+    {
+      "semilla": 89441,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        6,
+        2
+      ],
+      "salida": [
+        3,
+        4
+      ],
+      "guardia": [
+        2,
+        3
+      ],
+      "salas": 16,
+      "visitadas": 6,
+      "pasos": 459,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "42439a0cc667daeac44841d2c344bdf2386e30e855dd37defbe039c05e3791f9"
+    },
+    {
+      "semilla": 89442,
+      "inicio": [
+        3,
+        3
+      ],
+      "espada": [
+        1,
+        4
+      ],
+      "salida": [
+        5,
+        2
+      ],
+      "guardia": [
+        6,
+        1
+      ],
+      "salas": 16,
+      "visitadas": 7,
+      "pasos": 640,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "4bf4a06511f904501730d317ff9178224ef49149e561a78a9a355e926d043e9b"
+    },
+    {
+      "semilla": 89443,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        7,
+        4
+      ],
+      "salida": [
+        3,
+        4
+      ],
+      "guardia": [
+        3,
+        3
+      ],
+      "salas": 18,
+      "visitadas": 8,
+      "pasos": 626,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "afd68843521edb7e5b08e546714a0d82631c410b493fb473178128b331c96c4c"
+    },
+    {
+      "semilla": 89444,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        2,
+        1
+      ],
+      "salida": [
+        5,
+        4
+      ],
+      "guardia": [
+        5,
+        3
+      ],
+      "salas": 19,
+      "visitadas": 11,
+      "pasos": 993,
+      "combate": false,
+      "cambio_galeria": true,
+      "terreno": "0fccf83271eeb8a8f5eeb32355c58ff6669684c9c98bb06f9e8c8486f470a371"
+    },
+    {
+      "semilla": 89445,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        7,
+        2
+      ],
+      "salida": [
+        2,
+        2
+      ],
+      "guardia": [
+        2,
+        1
+      ],
+      "salas": 17,
+      "visitadas": 8,
+      "pasos": 798,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "5e87620ef71c6512727fc139065f4c550b6c9007c89e61bb2136cc0bdd95ad66"
+    },
+    {
+      "semilla": 89446,
+      "inicio": [
+        3,
+        3
+      ],
+      "espada": [
+        2,
+        4
+      ],
+      "salida": [
+        5,
+        3
+      ],
+      "guardia": [
+        6,
+        2
+      ],
+      "salas": 15,
+      "visitadas": 5,
+      "pasos": 460,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "7d88b799ad16b460ffc9a51b1552f9c49e3029a0033f0d1092b8741fa6e6d2c4"
+    },
+    {
+      "semilla": 89447,
+      "inicio": [
+        3,
+        3
+      ],
+      "espada": [
+        7,
+        4
+      ],
+      "salida": [
+        1,
+        3
+      ],
+      "guardia": [
+        1,
+        2
+      ],
+      "salas": 17,
+      "visitadas": 8,
+      "pasos": 758,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "ecd7403ccc20afd90431231f11c47fd80fb1e568a14e779f9df7382cabd5718c"
+    },
+    {
+      "semilla": 89448,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        2,
+        2
+      ],
+      "salida": [
+        7,
+        4
+      ],
+      "guardia": [
+        3,
+        2
+      ],
+      "salas": 19,
+      "visitadas": 8,
+      "pasos": 545,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "47cb492a5191fed35af34d2998708e0ebd2998dc525adccc2aa519d7e5fb6d65"
+    },
+    {
+      "semilla": 89449,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        5,
+        1
+      ],
+      "salida": [
+        4,
+        2
+      ],
+      "guardia": [
+        1,
+        3
+      ],
+      "salas": 19,
+      "visitadas": 4,
+      "pasos": 361,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "1e739a96968f8b1c931dee50cfdad96d8febf14d90a2f9bd2c07142c34cd18c4"
+    },
+    {
+      "semilla": 89450,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        2,
+        3
+      ],
+      "salida": [
+        1,
+        2
+      ],
+      "guardia": [
+        2,
+        4
+      ],
+      "salas": 16,
+      "visitadas": 5,
+      "pasos": 317,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "7818179b1c071ee8a7fccb6638db008f06bfab79165432db6fc62ebae703f233"
+    },
+    {
+      "semilla": 89451,
+      "inicio": [
+        5,
+        2
+      ],
+      "espada": [
+        7,
+        3
+      ],
+      "salida": [
+        6,
+        2
+      ],
+      "guardia": [
+        7,
+        4
+      ],
+      "salas": 18,
+      "visitadas": 4,
+      "pasos": 417,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "c50629087d848573fb3e6824a4a860c8f589c538c62065fd275bebdd7f331f5e"
+    },
+    {
+      "semilla": 89452,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        1,
+        1
+      ],
+      "salida": [
+        5,
+        3
+      ],
+      "guardia": [
+        6,
+        4
+      ],
+      "salas": 19,
+      "visitadas": 7,
+      "pasos": 757,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "c7c5e951cbe16485fc1e3ef8a65480abeae99c3538ef47f9660986565911a22e"
+    },
+    {
+      "semilla": 89453,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        7,
+        1
+      ],
+      "salida": [
+        6,
+        2
+      ],
+      "guardia": [
+        5,
+        3
+      ],
+      "salas": 17,
+      "visitadas": 6,
+      "pasos": 493,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "a9447962e75c5da5f24708e38037004d10447cf1086a81818a34fbf99b911306"
+    },
+    {
+      "semilla": 89454,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        1,
+        3
+      ],
+      "salida": [
+        4,
+        2
+      ],
+      "guardia": [
+        5,
+        3
+      ],
+      "salas": 15,
+      "visitadas": 5,
+      "pasos": 492,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "37f82f57078ae2606b918b26414577d3a395143d6d60e09af96dc32ee17ae1e1"
+    },
+    {
+      "semilla": 89455,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        7,
+        3
+      ],
+      "salida": [
+        2,
+        1
+      ],
+      "guardia": [
+        1,
+        2
+      ],
+      "salas": 18,
+      "visitadas": 9,
+      "pasos": 1130,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "2c6eaae6e61a32d4741882e467550e05668d78b9711147f27012e606fcfc82f5"
+    },
+    {
+      "semilla": 89456,
+      "inicio": [
+        5,
+        2
+      ],
+      "espada": [
+        4,
+        1
+      ],
+      "salida": [
+        7,
+        2
+      ],
+      "guardia": [
+        2,
+        3
+      ],
+      "salas": 18,
+      "visitadas": 7,
+      "pasos": 510,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "21e1c193f8ba559fa7e1544f86d2a467394a93b8361d58ee17704b34926d1b89"
+    },
+    {
+      "semilla": 89457,
+      "inicio": [
+        4,
+        3
+      ],
+      "espada": [
+        6,
+        2
+      ],
+      "salida": [
+        1,
+        3
+      ],
+      "guardia": [
+        7,
+        1
+      ],
+      "salas": 18,
+      "visitadas": 7,
+      "pasos": 586,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "94e437da222e8a78c9db58e93c6b91a150c191e9195fd1f02ce7167479504da2"
+    },
+    {
+      "semilla": 89458,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        2,
+        4
+      ],
+      "salida": [
+        7,
+        2
+      ],
+      "guardia": [
+        4,
+        3
+      ],
+      "salas": 17,
+      "visitadas": 8,
+      "pasos": 754,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "594467f6419f375249d8fec9af38109a0dea114fa8a68787630849ff57e9289a"
+    },
+    {
+      "semilla": 89459,
+      "inicio": [
+        4,
+        2
+      ],
+      "espada": [
+        7,
+        3
+      ],
+      "salida": [
+        2,
+        1
+      ],
+      "guardia": [
+        1,
+        2
+      ],
+      "salas": 17,
+      "visitadas": 9,
+      "pasos": 723,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "e1c2a31b0b18f4f260f58975220ce3339e985287caceb9a726e40926d91c175c"
+    },
+    {
+      "semilla": 89460,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        3,
+        2
+      ],
+      "salida": [
+        6,
+        4
+      ],
+      "guardia": [
+        7,
+        3
+      ],
+      "salas": 18,
+      "visitadas": 6,
+      "pasos": 453,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "b219d1687be688528f9d665092c4fbc9dee197c9e42a81b02c4a0c68ffd428e8"
+    },
+    {
+      "semilla": 89461,
+      "inicio": [
+        3,
+        2
+      ],
+      "espada": [
+        7,
+        1
+      ],
+      "salida": [
+        2,
+        3
+      ],
+      "guardia": [
+        1,
+        4
+      ],
+      "salas": 17,
+      "visitadas": 10,
+      "pasos": 1187,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "7e42813272e9868fe787186e9ac1dc9bebfdac59b84ab4c9b0dbe4e0a1c1a9e7"
+    },
+    {
+      "semilla": 89462,
+      "inicio": [
+        5,
+        3
+      ],
+      "espada": [
+        1,
+        4
+      ],
+      "salida": [
+        7,
+        3
+      ],
+      "guardia": [
+        3,
+        3
+      ],
+      "salas": 15,
+      "visitadas": 8,
+      "pasos": 712,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "6363c792f2a97abe532759b280987543be43944df8fbba0af88808c101472c60"
+    },
+    {
+      "semilla": 89463,
+      "inicio": [
+        3,
+        3
+      ],
+      "espada": [
+        4,
+        4
+      ],
+      "salida": [
+        7,
+        4
+      ],
+      "guardia": [
+        1,
+        1
+      ],
+      "salas": 18,
+      "visitadas": 6,
+      "pasos": 302,
+      "combate": false,
+      "cambio_galeria": false,
+      "terreno": "46fdd7c02510b42db96784d2f26069ad447e44e3209b5473a7e010e025d993f9"
+    }
+  ]
+}

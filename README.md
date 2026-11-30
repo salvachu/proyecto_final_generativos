@@ -7,6 +7,7 @@ Juega el primer nivel original de *Prince of Persia* o explora una variante crea
 - [Versión 1 funcional](https://github.com/salvachu/proyecto_final_generativos/tree/version-1-funcional) conserva el juego, los pesos y la corrección de cámara que se probó con el Mundo 7.
 - [Versión 2 optimizada](https://github.com/salvachu/proyecto_final_generativos/tree/version-2-optimizada). El juego descuenta del intervalo entre pasos el tiempo de dibujo y guardado, reutiliza la imagen de la pantalla y recoge pulsaciones breves de WASD entre dos pasos. Durante el juego en Windows solicita un temporizador de mayor precisión. Cada paso sigue guardándose en SQLite.
 - [Versión 3 entrenada](https://github.com/salvachu/proyecto_final_generativos/tree/version-3-entrenada). Mantiene los controles de la V2 y usa un generador espacial reentrenado para las galerías de los mundos nuevos. Abre **Nivel 1 original** para comparar y **Generar nivel** dos veces para recorrer dos variantes.
+- [Versión 4 · Misiones variadas](https://github.com/salvachu/proyecto_final_generativos/tree/version-4-misiones). **Generar nivel** crea una nueva disposición de la entrada, la espada, el guardia y la salida. La espada puede quedar arriba a la izquierda, arriba a la derecha, abajo a la izquierda o abajo a la derecha de la entrada.
 
 En una medición local de 100 pasos de la interfaz de Windows, con el mismo recorrido y el mismo estado e imagen finales, el intervalo medio pasó de 94,73 ms a 83,34 ms. El objetivo del motor era 83,33 ms. El percentil 95 pasó de 96,86 ms a 84,15 ms. Puedes repetir el recorrido con `python medir_interfaz.py` en el entorno del proyecto. Los tiempos dependen del equipo.
 
@@ -33,7 +34,13 @@ py -3.13 -m venv .venv
 
 ## Qué genera el modelo
 
-La variante recupera la búsqueda de la espada hacia el oeste, los guardias, las trampas, las rutas a distintas alturas y la salida del nivel original. Se construye al crear el mundo y se descubre al recorrerlo. La semilla determina qué tramos se amplían y el punto de caída inicial y dónde aparece la espada dentro de su sala.
+En V4 un planificador neuronal genera las posiciones relativas de los objetivos, la galería de entrada y el perfil de alturas. La semilla fija uno de cuatro sectores para la espada. El modelo muestrea un plan dentro de ese sector. La red espacial de V3 propone el acabado de las columnas. Un ensamblador convierte el plan en salas nativas, enlaza las galerías en los extremos y conecta las placas cercanas a la espada con la puerta de salida. Hay recorridos que exigen volver por otra galería. SDLPoP simula al príncipe, las caídas, los objetos y el combate.
+
+Antes de guardar cada mundo, el generador ejecuta una partida desde la entrada, detecta la animación de recogida de la espada y exige el evento de fin de nivel. Guarda en SQLite el mapa y la secuencia de teclas que lo resolvió. Si el jugador automático falla, se prueba otro plan. Puedes abrir el original y reanudar tus partidas antiguas desde el mismo selector.
+
+### Cómo se generaban los mundos de V3
+
+La tercera versión conservaba la ruta occidental de la espada y ampliaba galerías a partir del plano original.
 
 1. La red espacial ONNX propone diez columnas por galería usando imágenes del motor, el terreno vecino, la dirección y la acción de avance. Las galerías pueden extender los accesos al guardia o los dos pisos del sector occidental. Antes o después del guardia, el relieve propuesto sirve para situar un pozo con pinchos entre dos zonas de carrera y aterrizaje.
 2. Una segunda red, entrenada para reconstruir casillas ocultas de las salas del nivel 1, muestrea suelo, pilares, escombros, antorchas y partes del techo según las casillas próximas. El entrenamiento final usa las 21 salas del plano original. En una prueba previa con cuatro salas reservadas, la entropía cruzada fue 1,018.
@@ -41,6 +48,17 @@ La variante recupera la búsqueda de la espada hacia el oeste, los guardias, las
 4. SQLite guarda las acciones y los viajes. Al abrir una partida, la aplicación reproduce el historial y comprueba la imagen y el estado del motor. Se pueden retomar también los mundos de las versiones anteriores.
 
 ## Reproducir las pruebas
+
+La V4 se entrenó con 65.536 planes sintéticos y 12.000 actualizaciones de pesos. Se seleccionó el checkpoint con 4.096 planes de validación y se evaluó con otros 8.192 planes. La entropía cruzada en prueba fue 1,022 frente a 1,229 al elegir uniformemente entre las opciones permitidas. Esta métrica mide la predicción del plan. La jugabilidad se comprueba por separado con el motor. [Entrenamiento V4](resultados/ajuste_mision.json) · [Recorridos V4](resultados/pruebas_misiones_v4.json)
+
+```powershell
+.\.venv\Scripts\python.exe entrenar_misiones.py
+.\.venv\Scripts\python.exe comprobar_misiones.py --mundos 64 --salida pruebas_v4_locales.json
+```
+
+El primer comando reproduce el entrenamiento con PyTorch. El segundo genera mundos y reproduce cada solución desde cero en un segundo proceso del juego. En las 64 semillas de la prueba se completaron 64 mundos con 64 configuraciones de terreno distintas al ignorar los acabados del suelo. En 16 mundos la espada quedó en cada uno de los cuatro sectores. También se completaron las ocho semillas de 2147483640 a 2147483647. Para jugar basta con los pesos incluidos en el repositorio.
+
+### Pruebas de V3
 
 En V3 se compararon tres ajustes de la cabeza espacial partiendo de los pesos de V2. Se usaron recorridos de entrenamiento de 512 mundos, ejemplos de galerías de otros 1.024 mapas docentes y capturas del nivel original. La selección usó 12 mundos de validación. En otros 48 mundos reservados para la evaluación final, el acierto de la siguiente columna con las columnas anteriores conocidas pasó del 67,4 % al 84,8 %. En los 222 ejemplos de cruce de sala de esa prueba, la entropía cruzada bajó de 1,614 a 1,315. Para el modelo de detalle se conservaron los pesos anteriores tras comparar el entrenamiento con salas reflejadas en cinco particiones. [Resultados del generador](resultados/ajuste_espacial.json) · [Resultados del modelo de detalle](resultados/ajuste_teselas.json)
 

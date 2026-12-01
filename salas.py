@@ -129,7 +129,7 @@ def escribir(mapa, sala, codigos, tipo=None):
 
 
 class GeneradorNeuronal:
-    def __init__(self, directorio=None):
+    def __init__(self, directorio=None, columnas="columnas_sala.onnx"):
         import onnxruntime as ort
 
         directorio = Path(directorio or RAIZ / "resultados")
@@ -144,7 +144,7 @@ class GeneradorNeuronal:
         self.codificador = None
         if (directorio / "contexto_sala.onnx").is_file():
             self.codificador = sesion("contexto_sala.onnx")
-            self.red = sesion("columnas_sala.onnx")
+            self.red = sesion(columnas)
         else:
             self.red = sesion("mundo_salas.onnx")
         self.entrada = np.array(

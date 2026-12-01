@@ -15,7 +15,7 @@ from PIL import Image, ImageTk
 
 from misiones import nueva_mision
 from niveles import MOTOR, RECURSO, Game, MotorTemporal
-from palacio import posiciones
+from palacio import nuevo_palacio, posiciones
 from partidas import Biblioteca, Partida
 from salas import GeneradorNeuronal
 
@@ -38,6 +38,11 @@ FIN = {
     "death": "El príncipe ha caído.",
     "victory": "¡Victoria!",
     "time_expired": "Se ha agotado el tiempo.",
+}
+MODELOS = {
+    "Misiones variadas (V4)": "mision_v4",
+    "Reentrenado (V3)": "palacio_v3",
+    "Clásico (V2)": "palacio_v2",
 }
 
 
@@ -80,16 +85,17 @@ class Explorador:
         )
         barra = tk.Frame(main, bg=FONDO)
         barra.grid(row=0, column=1, sticky="e")
+        self.texto(barra, "Nivel", 10, GRIS).pack(side="left", padx=(0, 5))
         self.lista = ttk.Combobox(barra, width=21, state="readonly", takefocus=False)
         self.lista.pack(side="left", padx=(0, 6))
         self.lista.bind("<<ComboboxSelected>>", self.elegir)
-        ttk.Button(
-            barra, text="Nivel 1 original", command=self.original, takefocus=False
-        ).pack(side="left", padx=(0, 4))
         self.generar = ttk.Button(
             barra, text="Generar nivel", command=self.nuevo, takefocus=False
         )
         self.generar.pack(side="left")
+        self.boton_borrar = ttk.Button(
+            barra, text="Borrar nivel", command=self.borrar_nivel, takefocus=False
+        )
         cuerpo = tk.Frame(main, bg=FONDO)
         cuerpo.grid(row=1, column=0, columnspan=2, pady=(12, 8))
         self.vista = tk.Label(cuerpo, bg="black", borderwidth=0)
@@ -128,28 +134,32 @@ class Explorador:
         ).grid(row=4, column=0, columnspan=2, sticky="w", pady=(2, 7))
         controles = tk.Frame(main, bg=FONDO)
         controles.grid(row=5, column=0, columnspan=2, sticky="w")
-        self.play = ttk.Button(
-            controles, text="Jugar", command=self.alternar, takefocus=False
-        )
-        self.play.pack(side="left", padx=(0, 5))
         ttk.Button(
             controles,
             text="Reintentar desde la entrada",
             command=self.reintentar,
             takefocus=False,
         ).pack(side="left")
+        self.texto(controles, "Modelo para generar", 10, GRIS).pack(
+            side="left", padx=(18, 5)
+        )
+        self.selector_modelo = ttk.Combobox(
+            controles,
+            values=tuple(MODELOS),
+            width=22,
+            state="readonly",
+            takefocus=False,
+        )
+        self.selector_modelo.current(0)
+        self.selector_modelo.pack(side="left")
+        self.selector_modelo.bind("<<ComboboxSelected>>", lambda _: root.focus_set())
         root.bind("<KeyPress>", self.pulsar)
         root.bind("<KeyRelease>", lambda e: self.teclas.discard(e.keysym.lower()))
         root.bind("<FocusOut>", self.perder_foco)
         root.protocol("WM_DELETE_WINDOW", self.cerrar)
-        if self.bib.activo() is None:
-            mundos = self.bib.listar()
-            if mundos:
-                self.abrir(mundos[0][0])
-            else:
-                self.original()
-        else:
-            self.abrir(self.bib.activo())
+        activo = self.bib.activo()
+        original = self.asegurar_original()
+        self.abrir(activo or original)
 
     @staticmethod
     def texto(padre, s, size, color, bold=False):
@@ -162,21 +172,32 @@ class Explorador:
             font=("Segoe UI", size, "bold" if bold else "normal"),
         )
 
-    def original(self):
-        self.pausar()
+    def asegurar_original(self):
         mundo = self.bib.original()
         if mundo is None:
             mapa = (MOTOR / RECURSO).read_bytes()
             self.motor.cargar(mapa)
             with Game(self.motor.ruta, 1, 1) as g:
-                mundo = self.bib.crear(1, mapa, b"", g.frame, tipo="original")
-        self.abrir(mundo)
+                try:
+                    mundo = self.bib.crear(1, mapa, b"", g.frame, tipo="original")
+                except sqlite3.IntegrityError:
+                    mundo = self.bib.original()
+                    if mundo is None:
+                        raise
+        return mundo
 
-    def construir(self, seed):
+    def construir(self, seed, tipo):
         # El motor y SQLite de la partida activa pertenecen al hilo de la interfaz.
         motor = MotorTemporal()
         try:
-            return nueva_mision(motor, self.modelo, seed)
+            if tipo == "mision_v4":
+                return nueva_mision(motor, self.modelo, seed)
+            red = (
+                GeneradorNeuronal(columnas="columnas_sala_v2.onnx")
+                if tipo == "palacio_v2"
+                else self.modelo
+            )
+            return nuevo_palacio(motor, red, seed)
         finally:
             motor.cerrar()
 
@@ -185,28 +206,59 @@ class Explorador:
             return
         self.pausar()
         self.generar.configure(state="disabled", text="Generando…")
+        self.selector_modelo.configure(state="disabled")
+        self.lista.configure(state="disabled")
+        self.boton_borrar.configure(state="disabled")
+        tipo = MODELOS[self.selector_modelo.get()]
         seed = secrets.randbelow(2**31)
-        self.creacion = self.executor.submit(self.construir, seed)
-        self.recibir_nivel(seed)
+        self.creacion = self.executor.submit(self.construir, seed, tipo)
+        self.recibir_nivel(seed, tipo)
 
-    def recibir_nivel(self, seed):
+    def recibir_nivel(self, seed, tipo):
         if not self.creacion.done():
-            self.root.after(100, self.recibir_nivel, seed)
+            self.root.after(100, self.recibir_nivel, seed, tipo)
             return
         try:
             mapa, ruta = self.creacion.result()
             self.motor.cargar(mapa)
             with Game(self.motor.ruta, 1, seed) as g:
-                mundo = self.bib.crear(seed, mapa, ruta, g.frame, tipo="mision_v4")
+                mundo = self.bib.crear(seed, mapa, ruta, g.frame, tipo=tipo)
             self.abrir(mundo)
         except (OSError, ValueError, RuntimeError, sqlite3.Error) as e:
             messagebox.showerror("Creación del nivel", str(e), parent=self.root)
         finally:
             self.creacion = None
             self.generar.configure(state="normal", text="Generar nivel")
+            self.selector_modelo.configure(state="readonly")
+            self.lista.configure(state="readonly")
+            self.boton_borrar.configure(state="normal")
 
     def elegir(self, _evento):
-        self.abrir(self.mundos[self.lista.current()][0])
+        try:
+            self.abrir(self.mundos[self.lista.current()][0])
+        except (OSError, RuntimeError, ValueError, sqlite3.Error) as e:
+            self.actualizar_niveles()
+            messagebox.showerror("Abrir nivel", str(e), parent=self.root)
+
+    def borrar_nivel(self):
+        p = self.partida
+        if self.creacion or p.id == self.bib.original():
+            return
+        self.pausar()
+        if not messagebox.askyesno(
+            "Borrar nivel",
+            f"¿Borrar el Mundo {p.id} y su partida guardada?",
+            parent=self.root,
+            default=messagebox.NO,
+        ):
+            self.root.focus_set()
+            return
+        try:
+            self.abrir(self.asegurar_original())
+            self.bib.borrar(p.id, p.seed, p.revision)
+        except (OSError, RuntimeError, ValueError, sqlite3.Error) as e:
+            messagebox.showerror("Borrar nivel", str(e), parent=self.root)
+        self.actualizar_niveles()
 
     def abrir(self, mundo, reiniciar=False):
         self.pausar()
@@ -215,8 +267,6 @@ class Explorador:
         if self.partida:
             self.partida.game.close()
         self.partida = nueva
-        self.mundos = self.bib.listar()
-        original = self.bib.original()
         edicion = self.bib.db.execute(
             "SELECT tipo FROM edicion WHERE mundo=?", (mundo,)
         ).fetchone()
@@ -227,26 +277,43 @@ class Explorador:
                 else "Explora hacia la derecha, pisa la placa y pulsa W ante la salida abierta."
             )
         )
+        self.actualizar_niveles()
+        self.mapa_dibujado = None
+        self.mostrar()
+        self.root.focus_set()
+
+    def actualizar_niveles(self):
+        self.mundos = self.bib.listar()
+        mundo, original = self.partida.id, self.bib.original()
         self.lista.configure(
             values=[
                 "Nivel 1 original" if i == original else f"Mundo {i}  ·  {s}"
                 for i, s in self.mundos
             ]
         )
-        self.lista.current(
-            next(j for j, (i, _) in enumerate(self.mundos) if i == mundo)
-        )
-        self.mapa_dibujado = None
-        self.mostrar()
-        self.root.focus_set()
+        for j, (i, _) in enumerate(self.mundos):
+            if i == mundo:
+                self.lista.current(j)
+                break
+        else:
+            self.lista.set("")
+        if mundo == original:
+            self.boton_borrar.pack_forget()
+        else:
+            self.boton_borrar.pack(side="left", padx=(5, 0))
 
     def reintentar(self):
         if self.partida:
             self.pausar()
-            if self.partida.game.frame.index and not messagebox.askyesno(
-                "Volver a la entrada",
-                "¿Reiniciar este intento? El mapa explorado seguirá guardado.",
-                parent=self.root,
+            frame = self.partida.game.frame
+            if (
+                frame.end == "playing"
+                and frame.index
+                and not messagebox.askyesno(
+                    "Volver a la entrada",
+                    "¿Reiniciar este intento? El mapa explorado seguirá guardado.",
+                    parent=self.root,
+                )
             ):
                 return
             self.abrir(self.partida.id, True)
@@ -266,7 +333,6 @@ class Explorador:
             self.root.after_cancel(self.timer)
             self.timer = None
         if self.partida:
-            self.play.configure(text="Jugar")
             self.rotulo()
 
     def alternar(self):
@@ -278,6 +344,7 @@ class Explorador:
     def iniciar(self):
         if (
             self.partida
+            and self.creacion is None
             and self.partida.game.process
             and self.partida.game.frame.end == "playing"
             and not self.jugando
@@ -286,7 +353,6 @@ class Explorador:
             if self.reloj_windows is not None:
                 self.reloj_activo = self.reloj_windows.timeBeginPeriod(1) == 0
             self.proximo_paso = perf_counter()
-            self.play.configure(text="Pausar")
             self.root.focus_set()
             self.tick()
 
@@ -427,7 +493,7 @@ class Explorador:
         if destino:
             texto = f"Viajar a la sala {destino}"
         elif self.partida.game.frame.end != "playing":
-            texto = "Este intento ha terminado."
+            texto = "Reintenta desde la entrada para volver a jugar."
         elif len(self.partida.vistas) == 1:
             texto = "Explora otra sala para poder volver."
         self.accion_mapa.config(text=texto)

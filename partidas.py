@@ -53,11 +53,14 @@ class Biblioteca:
             CREATE TABLE IF NOT EXISTS edicion(
                 mundo INTEGER PRIMARY KEY REFERENCES mundo(id), tipo TEXT NOT NULL);
             CREATE UNIQUE INDEX IF NOT EXISTS un_original ON edicion(tipo) WHERE tipo='original';
+            CREATE TABLE IF NOT EXISTS numeracion(unico INTEGER PRIMARY KEY CHECK(unico=1),
+                                                 ultimo_borrado INTEGER NOT NULL);
         """)
 
     def listar(self):
         return self.db.execute(
-            "SELECT id,semilla FROM mundo ORDER BY id DESC"
+            """SELECT m.id,m.semilla FROM mundo m LEFT JOIN edicion e ON e.mundo=m.id
+               ORDER BY CASE WHEN e.tipo='original' THEN 0 ELSE 1 END, m.id"""
         ).fetchall()
 
     def activo(self):
@@ -88,10 +91,32 @@ class Biblioteca:
         ).fetchone()
         return fila[0] if fila else None
 
+    def borrar(self, mundo, semilla, revision):
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if mundo == self.original():
+                raise ValueError("El nivel original está protegido.")
+            actual = self.db.execute(
+                "SELECT semilla,revision FROM mundo WHERE id=?", (mundo,)
+            ).fetchone()
+            if actual != (semilla, revision):
+                raise ValueError("La partida ha cambiado. Vuelve a seleccionarla.")
+            for tabla in ("paso", "visita", "sala_neuronal", "edicion", "activo"):
+                self.db.execute(f"DELETE FROM {tabla} WHERE mundo=?", (mundo,))
+            self.db.execute("DELETE FROM mundo WHERE id=?", (mundo,))
+            self.db.execute(
+                """INSERT INTO numeracion VALUES(1,?) ON CONFLICT(unico) DO UPDATE
+                   SET ultimo_borrado=max(ultimo_borrado, excluded.ultimo_borrado)""",
+                (mundo,),
+            )
+
     def crear(self, seed, mapa, solucion, frame, neuronal=False, tipo=None):
         with self.db:
             cur = self.db.execute(
-                "INSERT INTO mundo(semilla,mapa,solucion,firma) VALUES(?,?,?,?)",
+                """INSERT INTO mundo(id,semilla,mapa,solucion,firma)
+                   SELECT max(coalesce(max(id),0),
+                              coalesce((SELECT ultimo_borrado FROM numeracion),0))+1,
+                          ?,?,?,? FROM mundo""",
                 (seed, mapa, solucion, huella(frame)),
             )
             self.visitar(cur.lastrowid, frame)
@@ -114,10 +139,13 @@ class Partida:
         db = biblioteca.db
         db.execute("BEGIN")
         try:
-            seed, self.mapa, firma, self.revision, pasos = db.execute(
+            fila = db.execute(
                 "SELECT semilla,mapa,firma,revision,pasos FROM mundo WHERE id=?",
                 (mundo,),
             ).fetchone()
+            if fila is None:
+                raise ValueError("Este mundo ya se ha borrado.")
+            seed, self.mapa, firma, self.revision, pasos = fila
             acciones = db.execute(
                 "SELECT botones FROM paso WHERE mundo=? ORDER BY t", (mundo,)
             ).fetchall()
@@ -173,8 +201,8 @@ class Partida:
 
     def comprobar_revision(self, firma, t):
         cambio = self.bib.db.execute(
-            "UPDATE mundo SET revision=revision+1,firma=?,pasos=? WHERE id=? AND revision=?",
-            (firma, t, self.id, self.revision),
+            "UPDATE mundo SET revision=revision+1,firma=?,pasos=? WHERE id=? AND revision=? AND semilla=?",
+            (firma, t, self.id, self.revision, self.seed),
         )
         if cambio.rowcount != 1:
             raise RuntimeError(

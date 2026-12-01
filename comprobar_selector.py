@@ -1,4 +1,4 @@
-"""Prueba la interfaz, los tres generadores y el borrado en una biblioteca temporal."""
+"""Prueba la interfaz, los cuatro generadores y el borrado en una biblioteca temporal."""
 
 import tempfile
 import tkinter as tk
@@ -42,7 +42,7 @@ def probar(carpeta):
             ).fetchone()
             assert edicion == (tipo,) and app.boton_borrar.winfo_manager() == "pack"
             guardados[identificador] = (app.partida.mapa, huella(app.partida.paso(2)))
-        assert len({mapa for mapa, _ in guardados.values()}) == 3
+        assert len({mapa for mapa, _ in guardados.values()}) == 4
         assert [i for i, _ in app.mundos] == [original, *guardados]
         for indice, (identificador, (mapa, firma)) in enumerate(guardados.items(), 1):
             app.lista.current(indice)
@@ -74,4 +74,4 @@ if __name__ == "__main__":
     ):
         probar(Path(tmp))
         error.assert_not_called()
-    print("Selector, tres modelos, original protegido y borrado verificados.")
+    print("Selector, cuatro modelos, original protegido y borrado verificados.")

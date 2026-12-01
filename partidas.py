@@ -7,6 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from misiones import colorear_guardias
 from niveles import Game, botones
 from salas import ABAJO, ARRIBA, DERECHA, IZQUIERDA, GeneradorNeuronal, reducir
 
@@ -60,6 +61,7 @@ class Biblioteca:
     def listar(self):
         return self.db.execute(
             """SELECT m.id,m.semilla FROM mundo m LEFT JOIN edicion e ON e.mundo=m.id
+               WHERE e.tipo IS NULL OR e.tipo != 'dinamica_v5'
                ORDER BY CASE WHEN e.tipo='original' THEN 0 ELSE 1 END, m.id"""
         ).fetchall()
 
@@ -140,12 +142,13 @@ class Partida:
         db.execute("BEGIN")
         try:
             fila = db.execute(
-                "SELECT semilla,mapa,firma,revision,pasos FROM mundo WHERE id=?",
+                """SELECT semilla,mapa,firma,revision,pasos,tipo FROM mundo
+                   LEFT JOIN edicion ON edicion.mundo=mundo.id WHERE id=?""",
                 (mundo,),
             ).fetchone()
             if fila is None:
                 raise ValueError("Este mundo ya se ha borrado.")
-            seed, self.mapa, firma, self.revision, pasos = fila
+            seed, self.mapa, firma, self.revision, pasos, tipo = fila
             acciones = db.execute(
                 "SELECT botones FROM paso WHERE mundo=? ORDER BY t", (mundo,)
             ).fetchall()
@@ -194,10 +197,52 @@ class Partida:
                     and any(32 < a < 57 for a in self.historia)
                 ):
                     self.paso(64)
+            if tipo == "mision_v4":
+                self.actualizar_uniforme()
             biblioteca.activar(mundo)
         except BaseException:
             self.game.close()
             raise
+
+    def actualizar_uniforme(self):
+        mapa = colorear_guardias(self.mapa)
+        if mapa == self.mapa:
+            return
+        self.motor.cargar(mapa)
+        juego = Game(self.motor.ruta, 1, self.seed)
+        juego.__enter__()
+        try:
+            previa = juego.frame
+            ultimas = {previa.state[1]: previa}
+            for mask in self.historia:
+                previa = juego.frame
+                f = avanzar(juego, mask)
+                ultimas[f.state[1]] = f
+            f, antes = juego.frame, self.game.frame
+            if (f.state, f.end, f.index, f.camera_room) != (
+                antes.state,
+                antes.end,
+                antes.index,
+                antes.camera_room,
+            ):
+                raise ValueError(
+                    "El cambio de uniforme no reprodujo el estado guardado."
+                )
+            with self.bib.db:
+                self.comprobar_revision(huella(f), f.index)
+                self.bib.db.execute(
+                    "UPDATE mundo SET mapa=? WHERE id=?", (mapa, self.id)
+                )
+                visitas = {
+                    s: self.bib.visitar(self.id, vista) for s, vista in ultimas.items()
+                }
+        except BaseException:
+            juego.close()
+            raise
+        self.game.close()
+        self.game, self.previa, self.mapa = juego, previa, mapa
+        self.revision += 1
+        self.vistas.update(visitas)
 
     def comprobar_revision(self, firma, t):
         cambio = self.bib.db.execute(

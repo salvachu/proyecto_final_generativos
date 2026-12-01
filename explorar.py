@@ -43,6 +43,7 @@ MODELOS = {
     "Misiones variadas (V4)": "mision_v4",
     "Reentrenado (V3)": "palacio_v3",
     "Clásico (V2)": "palacio_v2",
+    "Inicial (V1)": "palacio_v1",
 }
 
 
@@ -192,6 +193,9 @@ class Explorador:
         try:
             if tipo == "mision_v4":
                 return nueva_mision(motor, self.modelo, seed)
+            if tipo == "palacio_v1":
+                red = GeneradorNeuronal(modelo_completo="mundo_salas_v1.onnx")
+                return nuevo_palacio(motor, red, seed, clasico_v1=True)
             red = (
                 GeneradorNeuronal(columnas="columnas_sala_v2.onnx")
                 if tipo == "palacio_v2"

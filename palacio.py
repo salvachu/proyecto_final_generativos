@@ -45,7 +45,7 @@ class ModeloTeselas:
         return rng.choices(opciones, weights=pesos.tolist())[0]
 
 
-def sintetizar(motor, red, detalle, original, seed, intento):
+def sintetizar(motor, red, detalle, original, seed, intento, *, clasico_v1=False):
     rng = random.Random((seed << 8) + intento)
     mapa = bytearray(original)
     # La topología occidental conserva las conexiones verticales de la búsqueda
@@ -59,7 +59,7 @@ def sintetizar(motor, red, detalle, original, seed, intento):
     )
     # Alternar la posición del reto al probar variantes. Entrar al combate justo
     # después de un salto cambia el ritmo de la carrera y la reacción del guardia.
-    if intento % 3 == 2:
+    if not clasico_v1 and intento % 3 == 2:
         despues, antes = antes + despues, []
     sala_pozo = (antes or despues)[0]
     cadena = [2, *antes, 3, *despues, 9]
@@ -183,11 +183,13 @@ def ruta_palacio(motor, mapa, seed):
     return None
 
 
-def nuevo_palacio(motor, red, seed):
+def nuevo_palacio(motor, red, seed, *, clasico_v1=False):
     original = (MOTOR / RECURSO).read_bytes()
     detalle = ModeloTeselas(RAIZ / "resultados/teselas_nivel1.npz")
     for intento in range(16):
-        mapa = sintetizar(motor, red, detalle, original, seed, intento)
+        mapa = sintetizar(
+            motor, red, detalle, original, seed, intento, clasico_v1=clasico_v1
+        )
         ruta = ruta_palacio(motor, mapa, seed)
         if ruta:
             return mapa, ruta

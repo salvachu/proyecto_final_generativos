@@ -129,7 +129,9 @@ def escribir(mapa, sala, codigos, tipo=None):
 
 
 class GeneradorNeuronal:
-    def __init__(self, directorio=None, columnas="columnas_sala.onnx"):
+    def __init__(
+        self, directorio=None, columnas="columnas_sala.onnx", *, modelo_completo=None
+    ):
         import onnxruntime as ort
 
         directorio = Path(directorio or RAIZ / "resultados")
@@ -142,7 +144,9 @@ class GeneradorNeuronal:
             )
 
         self.codificador = None
-        if (directorio / "contexto_sala.onnx").is_file():
+        if modelo_completo is not None:
+            self.red = sesion(modelo_completo)
+        elif (directorio / "contexto_sala.onnx").is_file():
             self.codificador = sesion("contexto_sala.onnx")
             self.red = sesion(columnas)
         else:

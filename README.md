@@ -28,7 +28,7 @@ py -3.13 -m venv .venv
 ```
 
 - En **Nivel** aparece primero **Nivel 1 original** y después tus mundos en orden de creación. **Borrar nivel** aparece al seleccionar un mundo generado y pide confirmación antes de eliminar su partida.
-- Elige **Modelo para generar** y pulsa **Generar nivel**. Puedes elegir **Misiones variadas (V4)**, **Reentrenado (V3)** o **Clásico (V2)**. La selección se aplica a la siguiente creación. Cada mundo guardado se reanuda desde la lista.
+- Elige **Modelo para generar** y pulsa **Generar nivel**. Puedes elegir **Misiones variadas (V4)**, **Reentrenado (V3)**, **Clásico (V2)** o **Inicial (V1)**. La selección se aplica a la siguiente creación. Cada mundo guardado se reanuda desde la lista.
 - **A / D** o las flechas mueven al príncipe. **W** salta y **W + Shift** permite agarrarse a un borde. **S** sirve para agacharse o bajar. Frente a la espada, mantén **Shift** para recogerla. En combate, **Shift** ataca y **W** bloquea. Ante la puerta abierta, pulsa **W** para salir.
 - **P** pausa o reanuda. **Espacio** reanuda en reposo. La sala dorada indica dónde estás. Pasa el cursor sobre otra sala descubierta para ver el destino y haz clic para viajar. El príncipe aparece en la sala elegida con su inventario y su vida. Pulsa **A** o **D** para seguir jugando.
 - **Reintentar desde la entrada** empieza otro intento y conserva las salas descubiertas. Cerrar la ventana guarda el último paso confirmado. En Windows, la biblioteca está en `%LOCALAPPDATA%\PrinceOfPersiaMundos\mundos.sqlite3`.

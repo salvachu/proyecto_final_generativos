@@ -7,6 +7,17 @@ from palacio import posiciones
 from plan_mision import ANCHO, Planificador
 from salas import DERECHA, PASILLO, PISOS, RAIZ
 
+PALETA_GUARDIA_NIVEL_1 = 2
+
+
+def colorear_guardias(mapa):
+    """Aplica a los guardias sin color de las misiones V4 el uniforme del nivel 1."""
+    datos = bytearray(mapa)
+    for s, casilla in enumerate(datos[2119:2143]):
+        if casilla < 30 and datos[2263 + s] == 0:
+            datos[2263 + s] = PALETA_GUARDIA_NIVEL_1
+    return bytes(datos)
+
 
 def perfil(cotas):
     alturas = []
@@ -179,7 +190,7 @@ def construir(plan, red, seed, intento):
         pendientes -= 1
         if not pendientes:
             break
-    return bytes(datos)
+    return colorear_guardias(datos)
 
 
 def certificar(motor, mapa, seed, cruce=None):

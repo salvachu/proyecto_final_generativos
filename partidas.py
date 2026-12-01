@@ -7,9 +7,17 @@ from pathlib import Path
 
 from PIL import Image
 
+from juego_v5 import JuegoV5
 from misiones import colorear_guardias
 from niveles import Game, botones
 from salas import ABAJO, ARRIBA, DERECHA, IZQUIERDA, GeneradorNeuronal, reducir
+
+
+def juego_para_mundo(motor, mapa, seed, tipo):
+    if tipo == "dinamica_v5":
+        return JuegoV5(mapa)
+    motor.cargar(mapa)
+    return Game(motor.ruta, 1, seed)
 
 
 def avanzar(juego, orden):
@@ -56,22 +64,33 @@ class Biblioteca:
             CREATE UNIQUE INDEX IF NOT EXISTS un_original ON edicion(tipo) WHERE tipo='original';
             CREATE TABLE IF NOT EXISTS numeracion(unico INTEGER PRIMARY KEY CHECK(unico=1),
                                                  ultimo_borrado INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS sesion_dinamica(
+                unico INTEGER PRIMARY KEY CHECK(unico=1),
+                mundo INTEGER NOT NULL REFERENCES mundo(id) ON DELETE CASCADE);
         """)
 
     def listar(self):
         return self.db.execute(
             """SELECT m.id,m.semilla FROM mundo m LEFT JOIN edicion e ON e.mundo=m.id
-               WHERE e.tipo IS NULL OR e.tipo != 'dinamica_v5'
                ORDER BY CASE WHEN e.tipo='original' THEN 0 ELSE 1 END, m.id"""
         ).fetchall()
 
     def activo(self):
-        fila = self.db.execute("SELECT mundo FROM activo").fetchone()
+        fila = self.db.execute("SELECT mundo FROM sesion_dinamica").fetchone()
+        if not fila:
+            fila = self.db.execute("SELECT mundo FROM activo").fetchone()
         return fila[0] if fila else None
 
-    def activar(self, mundo):
+    def activar(self, mundo, tipo=None):
         with self.db:
-            self.db.execute("INSERT OR REPLACE INTO activo VALUES(1,?)", (mundo,))
+            # Las versiones históricas reanudan su último mundo nativo.
+            if tipo == "dinamica_v5":
+                self.db.execute(
+                    "INSERT OR REPLACE INTO sesion_dinamica VALUES(1,?)", (mundo,)
+                )
+            else:
+                self.db.execute("DELETE FROM sesion_dinamica")
+                self.db.execute("INSERT OR REPLACE INTO activo VALUES(1,?)", (mundo,))
 
     def visitas(self, mundo):
         filas = self.db.execute(
@@ -161,12 +180,11 @@ class Partida:
             }
         finally:
             db.commit()
-        motor.cargar(self.mapa)
         self.red = (red or GeneradorNeuronal()) if self.creadas else None
         self.motor, self.seed = motor, seed
         self.historia = bytearray()
         self.ultima_nueva = False
-        self.game = Game(motor.ruta, 1, seed)
+        self.game = juego_para_mundo(motor, self.mapa, seed, tipo)
         self.game.__enter__()
         self.previa = self.game.frame
         try:
@@ -199,7 +217,7 @@ class Partida:
                     self.paso(64)
             if tipo == "mision_v4":
                 self.actualizar_uniforme()
-            biblioteca.activar(mundo)
+            biblioteca.activar(mundo, tipo)
         except BaseException:
             self.game.close()
             raise

@@ -13,10 +13,11 @@ from tkinter import messagebox, ttk
 
 from PIL import Image, ImageTk
 
+from dinamica import nueva_mision_dinamica
 from misiones import nueva_mision
 from niveles import MOTOR, RECURSO, Game, MotorTemporal
 from palacio import nuevo_palacio, posiciones
-from partidas import Biblioteca, Partida
+from partidas import Biblioteca, Partida, juego_para_mundo
 from salas import GeneradorNeuronal
 
 FONDO, PANEL, TEXTO, ORO, GRIS = "#111b24", "#1c2934", "#f5eddd", "#efbb73", "#a9bac5"
@@ -40,6 +41,7 @@ FIN = {
     "time_expired": "Se ha agotado el tiempo.",
 }
 MODELOS = {
+    "Dinámica aprendida (V5)": "dinamica_v5",
     "Misiones variadas (V4)": "mision_v4",
     "Reentrenado (V3)": "palacio_v3",
     "Clásico (V2)": "palacio_v2",
@@ -77,7 +79,7 @@ class Explorador:
 
             self.reloj_windows = WinDLL("winmm")
         self.jugando = False
-        root.title("Prince of Persia · V4 · Nivel original y mazmorras generadas")
+        root.title("Prince of Persia · V5 · Nivel original y mazmorras generadas")
         root.configure(bg=FONDO)
         main = tk.Frame(root, bg=FONDO, padx=18, pady=14)
         main.pack()
@@ -189,6 +191,8 @@ class Explorador:
 
     def construir(self, seed, tipo):
         # El motor y SQLite de la partida activa pertenecen al hilo de la interfaz.
+        if tipo == "dinamica_v5":
+            return nueva_mision_dinamica(self.modelo, seed)
         motor = MotorTemporal()
         try:
             if tipo == "mision_v4":
@@ -224,8 +228,7 @@ class Explorador:
             return
         try:
             mapa, ruta = self.creacion.result()
-            self.motor.cargar(mapa)
-            with Game(self.motor.ruta, 1, seed) as g:
+            with juego_para_mundo(self.motor, mapa, seed, tipo) as g:
                 mundo = self.bib.crear(seed, mapa, ruta, g.frame, tipo=tipo)
             self.abrir(mundo)
         except (OSError, ValueError, RuntimeError, sqlite3.Error) as e:
@@ -274,13 +277,18 @@ class Explorador:
         edicion = self.bib.db.execute(
             "SELECT tipo FROM edicion WHERE mundo=?", (mundo,)
         ).fetchone()
-        self.pista.configure(
-            text=(
-                "Busca la espada, explora las galerías y pulsa W ante la salida abierta."
-                if edicion
-                else "Explora hacia la derecha, pisa la placa y pulsa W ante la salida abierta."
-            )
+        pista = (
+            "Busca la espada, explora las galerías y pulsa W ante la salida abierta."
+            if edicion
+            else "Explora hacia la derecha, pisa la placa y pulsa W ante la salida abierta."
         )
+        if edicion:
+            modelo_activo = next(
+                (nombre for nombre, tipo in MODELOS.items() if tipo == edicion[0]), None
+            )
+            if modelo_activo:
+                pista = f"{modelo_activo}  ·  {pista}"
+        self.pista.configure(text=pista)
         self.actualizar_niveles()
         self.mapa_dibujado = None
         self.mostrar()

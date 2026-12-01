@@ -1,6 +1,6 @@
 # Mazmorras de Persia
 
-Juega el primer nivel original de *Prince of Persia* o explora una variante creada por el world model. Ambas opciones usan SDLPoP para el movimiento, el combate y las puertas. Cada mundo tiene su propia partida y su propio mapa explorado.
+Juega el primer nivel original de *Prince of Persia* o explora una variante creada por el world model. El original y los mundos V1–V4 usan la simulación de SDLPoP. En V5, un modelo de transiciones calcula cómo evoluciona el mundo al pulsar o soltar las teclas. Cada mundo tiene su propia partida y su propio mapa explorado.
 
 ## Versiones jugables
 
@@ -8,6 +8,8 @@ Juega el primer nivel original de *Prince of Persia* o explora una variante crea
 - [Versión 2 optimizada](https://github.com/salvachu/proyecto_final_generativos/tree/version-2-optimizada). El juego descuenta del intervalo entre pasos el tiempo de dibujo y guardado, reutiliza la imagen de la pantalla y recoge pulsaciones breves de WASD entre dos pasos. Durante el juego en Windows solicita un temporizador de mayor precisión. Cada paso sigue guardándose en SQLite.
 - [Versión 3 entrenada](https://github.com/salvachu/proyecto_final_generativos/tree/version-3-entrenada). Mantiene los controles de la V2 y usa un generador espacial reentrenado para las galerías de los mundos nuevos. Abre **Nivel 1 original** para comparar y **Generar nivel** dos veces para recorrer dos variantes.
 - [Versión 4 · Misiones variadas](https://github.com/salvachu/proyecto_final_generativos/tree/version-4-misiones). **Generar nivel** crea una nueva disposición de la entrada, la espada, el guardia y la salida. La espada puede quedar arriba a la izquierda, arriba a la derecha, abajo a la izquierda o abajo a la derecha de la entrada.
+
+- [Versión 5 · Dinámica aprendida](https://github.com/salvachu/proyecto_final_generativos/tree/version-5-dinamica). El planificador genera el mapa y un modelo de estado gobierna movimiento, combate e interacciones. El selector incluye los cinco generadores.
 
 En una medición local de 100 pasos de la interfaz de Windows, con el mismo recorrido y el mismo estado e imagen finales, el intervalo medio pasó de 94,73 ms a 83,34 ms. El objetivo del motor era 83,33 ms. El percentil 95 pasó de 96,86 ms a 84,15 ms. Puedes repetir el recorrido con `python medir_interfaz.py` en el entorno del proyecto. Los tiempos dependen del equipo.
 
@@ -28,12 +30,22 @@ py -3.13 -m venv .venv
 ```
 
 - En **Nivel** aparece primero **Nivel 1 original** y después tus mundos en orden de creación. **Borrar nivel** aparece al seleccionar un mundo generado y pide confirmación antes de eliminar su partida.
-- Elige **Modelo para generar** y pulsa **Generar nivel**. Puedes elegir **Misiones variadas (V4)**, **Reentrenado (V3)**, **Clásico (V2)** o **Inicial (V1)**. La selección se aplica a la siguiente creación. Cada mundo guardado se reanuda desde la lista.
+- Elige **Modelo para generar** y pulsa **Generar nivel**. Puedes elegir **Dinámica aprendida (V5)**, **Misiones variadas (V4)**, **Reentrenado (V3)**, **Clásico (V2)** o **Inicial (V1)**. La selección se aplica a la siguiente creación. Cada mundo guardado se reanuda con la versión que lo creó.
 - **A / D** o las flechas mueven al príncipe. **W** salta y **W + Shift** permite agarrarse a un borde. **S** sirve para agacharse o bajar. Frente a la espada, mantén **Shift** para recogerla. En combate, **Shift** ataca y **W** bloquea. Ante la puerta abierta, pulsa **W** para salir.
 - **P** pausa o reanuda. **Espacio** reanuda en reposo. La sala dorada indica dónde estás. Pasa el cursor sobre otra sala descubierta para ver el destino y haz clic para viajar. El príncipe aparece en la sala elegida con su inventario y su vida. Pulsa **A** o **D** para seguir jugando.
 - **Reintentar desde la entrada** empieza otro intento y conserva las salas descubiertas. Cerrar la ventana guarda el último paso confirmado. En Windows, la biblioteca está en `%LOCALAPPDATA%\PrinceOfPersiaMundos\mundos.sqlite3`.
 
 ## Qué genera el modelo
+
+### Dinámica de la V5
+
+Cada transición usa los controles, la geometría local y el estado del príncipe, el guardia y los objetos. Cinco redes neuronales predicen movimiento, reacción del guardia, efectos sobre la salud, interacción con objetos y cierre de rejas. Esas decisiones se aprendieron de 872 combinaciones etiquetadas por una simulación docente simplificada. Un árbol de regresión adicional aprendió el tiempo de desplazamiento con 2.830 cruces de celda de 86 partidas reales de SDLPoP. En 514 cruces de otras 17 partidas el error medio fue de 1,67 fotogramas, frente a 2,13 al asignar tres fotogramas a todos los cruces. [Medición del ritmo](resultados/ajuste_dinamica_v5.json)
+
+Las posiciones se calculan por casillas y el dibujo interpola entre ellas con sprites del juego. En combate, acércate con la espada, pulsa **Shift** para atacar y **W** para bloquear. Pisa una placa junto a la espada para abrir la salida. En una repisa con espacio debajo puedes bajar con **S + Shift**. Los objetos recogidos, la vida del guardia y las losas caídas forman parte del estado persistente. La física y las animaciones de V5 son aproximaciones jugables del original.
+
+Antes de entregar el mapa, una búsqueda de acciones usa el mismo modelo para encontrar un recorrido con recogida de espada y salida. Para repetir la prueba de 32 semillas, ejecuta `python comprobar_dinamica.py`. Para reproducir el entrenamiento, instala `requirements.txt` y ejecuta `python entrenar_dinamica.py --episodios datos/nivel1/episodes` con las grabaciones HDF5 del proyecto.
+
+### Generación de la V4
 
 En V4 un planificador neuronal genera las posiciones relativas de los objetivos, la galería de entrada y el perfil de alturas. La semilla fija uno de cuatro sectores para la espada. El modelo muestrea un plan dentro de ese sector. La red espacial de V3 propone el acabado de las columnas. Un ensamblador convierte el plan en salas nativas, enlaza las galerías en los extremos y conecta las placas cercanas a la espada con la puerta de salida. Hay recorridos que exigen volver por otra galería. SDLPoP simula al príncipe, las caídas, los objetos y el combate.
 

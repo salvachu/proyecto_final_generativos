@@ -1,0 +1,34 @@
+{
+  "episodios": {
+    "entrenamiento": 86,
+    "prueba": 17
+  },
+  "cruces": {
+    "entrenamiento": 2830,
+    "prueba": 514
+  },
+  "error_absoluto_medio_fotogramas": 1.6731517509727627,
+  "error_base_tres_fotogramas": 2.132295719844358,
+  "redes_de_transicion": {
+    "movimiento": {
+      "combinaciones": 256,
+      "iteraciones": 90
+    },
+    "objeto": {
+      "combinaciones": 256,
+      "iteraciones": 73
+    },
+    "guardia": {
+      "combinaciones": 256,
+      "iteraciones": 79
+    },
+    "salud": {
+      "combinaciones": 80,
+      "iteraciones": 94
+    },
+    "reja": {
+      "combinaciones": 24,
+      "iteraciones": 69
+    }
+  }
+}

@@ -10,6 +10,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ / "sdlpop-recorder" / "src"))
 from sdlpop_recorder.engine import BUTTONS, Game
+from sdlpop_recorder.engine import Frame as Frame
+from sdlpop_recorder.engine import action_mask as action_mask
 
 MOTOR = RAIZ / "runtime" / "SDLPoP"
 if getattr(sys, "frozen", False):
